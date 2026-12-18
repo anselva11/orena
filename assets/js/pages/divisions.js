@@ -7,7 +7,7 @@ function renderDivisions() {
   if (!host) return;
 
   host.innerHTML = DIVISIONS.map((div, dIdx) => {
-    const bgClass = dIdx % 2 === 0 ? 'bg-[#020713]/65' : 'bg-[#061326]/70';
+    const bgClass = dIdx % 2 === 0 ? 'bg-[#020713]/45' : 'bg-[#061326]/50 backdrop-blur-[2px]';
     return `
       <section id="${div.id}" class="relative border-t border-telemetry ${bgClass} py-24 scroll-mt-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

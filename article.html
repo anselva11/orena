@@ -15,8 +15,12 @@
   <div id="site-navbar"></div>
 
   <main id="main-content">
-    <article class="bg-transparent pt-32 pb-20 sm:pt-40">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <article class="relative overflow-hidden bg-transparent pt-32 pb-20 sm:pt-40">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[440px] overflow-hidden" aria-hidden="true">
+        <img id="article-ambient-bg" src="assets/images/insight-eo.webp" alt="" class="h-full w-full object-cover opacity-35 blur-[2px] scale-105" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#020713]/80 via-[#020713]/75 to-[#020713]"></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <a href="news.html" class="inline-flex items-center gap-2 text-sm text-[#91C7FF] transition-colors hover:text-white">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span>Back to News &amp; Insights</span>
@@ -53,7 +57,7 @@
     </article>
 
     <!-- Related Insights -->
-    <section class="border-t border-telemetry bg-[#061326]/65 py-20">
+    <section class="border-t border-telemetry bg-[#061326]/45 py-20 backdrop-blur-[2px]">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-[#91C7FF]">CONTINUE READING</h2>
         <div id="article-related-host" class="mt-6 grid gap-6 md:grid-cols-2"></div>

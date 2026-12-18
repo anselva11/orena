@@ -18,6 +18,9 @@ function renderArticle() {
   img.src = article.image;
   img.alt = article.imageAlt;
 
+  const ambientBg = document.getElementById('article-ambient-bg');
+  if (ambientBg) ambientBg.src = article.image;
+
   const bodyHost = document.getElementById('article-sections-host');
   bodyHost.innerHTML = article.sections
     .map(
