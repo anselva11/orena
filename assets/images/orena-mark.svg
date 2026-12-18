@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <defs>
+    <mask id="orena-cutout">
+      <rect width="64" height="64" fill="white"/>
+      <!-- Rocket negative-space channel cutting cleanly into planet sphere -->
+      <path d="M21 44.5L32.8 34.4C35.7 31.3 40.3 25.6 43.2 21.8C43.7 21.2 44.4 21.9 43.9 22.6C40.9 26.8 36.8 32.5 34.2 35.8L22.5 45.8Z" fill="black"/>
+      <path d="M28.6 32.6L26.2 30.2C27.5 29.7 29.6 30.1 31.3 31.2Z" fill="black"/>
+      <path d="M35.4 39.2L37.8 41.6C38.3 40.3 37.9 38.2 36.8 36.5Z" fill="black"/>
+    </mask>
+  </defs>
+  <!-- Planet sphere -->
+  <circle cx="32" cy="31" r="13.5" fill="currentColor" mask="url(#orena-cutout)"/>
+  <!-- Primary inclined orbital ring -->
+  <path d="M12.2 43.8C7.8 38.5 14.5 27.2 26.8 18.8C39.2 10.4 51.8 8.3 55.6 13.8C58.2 17.5 55.4 24.4 49.4 31.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M12.2 43.8C16.2 48.8 27.5 45.2 38.8 37.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Secondary steep orbital ring -->
+  <path d="M24.8 10.2C19.6 9.8 17.8 18.5 21.2 30.4C24.6 42.3 32.8 52.6 40.4 53.8C45.8 54.6 48.4 49.2 47.4 41.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+  <!-- Ascending rocket exhaust trail & silhouette -->
+  <path d="M13.5 45.2C19.2 43.2 25.4 39.4 30.6 34.4" stroke="#4A9EFF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M31.6 33.6C35.2 29.8 39.5 25.2 43.4 21.6C40.5 26.1 36.8 31.2 33.4 35.4Z" fill="#91C7FF"/>
+  <!-- Three orbital satellite nodes -->
+  <circle cx="16.5" cy="31.5" r="2.3" fill="currentColor"/>
+  <circle cx="46.2" cy="24.5" r="2.3" fill="#4A9EFF"/>
+  <circle cx="33.8" cy="43.8" r="2.2" fill="currentColor"/>
+</svg>

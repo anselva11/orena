@@ -1,0 +1,23 @@
+{
+  "name": "orena",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "tailwindcss -i src/css/input.css -o assets/css/styles.css --minify",
+    "watch:css": "tailwindcss -i src/css/input.css -o assets/css/styles.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "lucide": "^1.94.0",
+    "motion": "^15.0.3"
+  }
+}

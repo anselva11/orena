@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Control (DEMO) — ORENA SPACE SYSTEMS</title>
+  <meta name="description" content="Interactive demonstration of ORENA Space Systems Mission Control Center featuring simulated satellite orbital tracks, pass countdown, and sample telemetry." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/orena-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-[#020713] text-white antialiased">
+  <div id="site-navbar"></div>
+
+  <main id="main-content">
+    <!-- Top Header & Clear DEMO Notice -->
+    <section class="relative overflow-hidden border-b border-telemetry bg-transparent pt-28 pb-8 sm:pt-32">
+      <img src="assets/images/insight-data.webp" alt="" width="1200" height="675"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" aria-hidden="true" />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#020713]/85 via-[#020713]/75 to-[#020713]/92" aria-hidden="true"></div>
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="eyebrow-tag">MISSION OPERATIONS INTERFACE</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-[#4A9EFF]/50 bg-[#4A9EFF]/15 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-[#91C7FF]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#4A9EFF]"></span>
+                DEMO · SIMULATED TELEMETRY
+              </span>
+            </div>
+            <h1 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">MISSION CONTROL CENTER</h1>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#A8B5C8] sm:text-base">
+              Interactive architecture showcase illustrating orbital ground-track monitoring, pass countdowns, and ground station link status using simulated demonstration data.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#4A9EFF]/35 bg-[#08182B]/85 px-5 py-3.5 text-xs text-[#A8B5C8] lg:max-w-sm">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#91C7FF]">SIMULATION NOTICE</div>
+            <p class="mt-1 leading-relaxed">
+              All orbital coordinates, bus voltages, SNR metrics, and pass timers below are <strong class="text-white">simulated demo data</strong> and do not reflect live operational spacecraft telemetry.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Mission Control Workspace -->
+    <section class="bg-[#061326]/65 py-10">
+      <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-6 lg:grid-cols-12">
+          <!-- Left: Satellite Tracking Selector -->
+          <div class="min-w-0 space-y-4 lg:col-span-4">
+            <div class="rounded-2xl border border-telemetry bg-[#08182B]/90 p-5">
+              <div class="flex items-center justify-between">
+                <h2 class="font-mono text-xs font-semibold tracking-[0.18em] text-[#91C7FF]">DEMO SPACECRAFT FLEET</h2>
+                <span class="font-mono text-[10px] text-[#A8B5C8]">SELECT TO INSPECT</span>
+              </div>
+              <div id="mc-sat-list" class="mt-4 space-y-3"></div>
+            </div>
+
+            <!-- Simulated Countdown & Mission Status Panel -->
+            <div class="rounded-2xl border border-telemetry bg-[#08182B]/90 p-6">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] tracking-[0.18em] text-[#A8B5C8]">NEXT PASS ACQUISITION (DEMO)</span>
+                <span class="rounded bg-[#4A9EFF]/15 px-2 py-0.5 font-mono text-[10px] text-[#91C7FF]">SIMULATED</span>
+              </div>
+              <div id="mc-countdown" class="mt-3 font-mono text-4xl font-semibold tracking-tight text-white sm:text-5xl">T-00:18:44</div>
+              <div class="mt-2 flex items-center justify-between text-xs text-[#A8B5C8]">
+                <span id="mc-selected-name" class="font-medium text-white">ORENA-EO-1 (DEMO)</span>
+                <span id="mc-next-station" class="font-mono text-[#91C7FF]">Svalbard Demo Node</span>
+              </div>
+
+              <!-- 5-Stage Orbital Pass Timeline -->
+              <div class="mt-6 border-t border-telemetry pt-5">
+                <div class="mb-4 font-mono text-[10px] tracking-[0.16em] text-[#A8B5C8]">SIMULATED PASS MILESTONES</div>
+                <div id="mc-phase-track" class="grid grid-cols-5 gap-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Earth Map & Orbital Visualization + Telemetry -->
+          <div class="min-w-0 space-y-6 lg:col-span-8">
+            <!-- Ground Track Visualization Card -->
+            <div class="overflow-hidden rounded-2xl border border-telemetry bg-[#08182B]/90">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-telemetry bg-[#020713]/70 px-5 py-3.5">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="h-2 w-2 rounded-full bg-[#4A9EFF] shadow-[0_0_8px_#4A9EFF]"></span>
+                    <span class="font-mono text-xs font-medium tracking-[0.14em] text-white">EARTH ORBITAL TRACKING MAP (DEMO)</span>
+                  </div>
+                  <p id="mc-selected-mission" class="mt-0.5 text-xs text-[#A8B5C8]">Simulated Multi-Spectral Earth Observation</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span id="mc-telemetry-coords" class="font-mono text-xs text-[#91C7FF]">+34.20° LAT · +18.60° LON</span>
+                  <span id="mc-selected-status" class="rounded-full border border-[#4A9EFF]/40 bg-[#4A9EFF]/10 px-2.5 py-0.5 font-mono text-[10px] text-white">NOMINAL (DEMO)</span>
+                </div>
+              </div>
+
+              <div class="relative h-72 w-full sm:h-96">
+                <canvas id="mc-full-canvas" class="block h-full w-full" aria-label="Interactive simulated orbital ground track visualization"></canvas>
+              </div>
+            </div>
+
+            <!-- Simulated Telemetry Grid & Ground Stations -->
+            <div class="grid gap-6 md:grid-cols-2">
+              <!-- Telemetry Matrix -->
+              <div class="rounded-2xl border border-telemetry bg-[#08182B]/90 p-5">
+                <div class="flex items-center justify-between border-b border-telemetry pb-3">
+                  <h2 class="font-mono text-xs font-semibold tracking-[0.18em] text-[#91C7FF]">TELEMETRY INDICATORS</h2>
+                  <span class="font-mono text-[10px] text-[#A8B5C8]">SIMULATED VALUES</span>
+                </div>
+                <dl class="mt-4 grid grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-telemetry bg-[#061326]/80 p-3">
+                    <dt class="font-mono text-[10px] text-[#A8B5C8]">ORBIT REGIME</dt>
+                    <dd id="mc-telemetry-orbit" class="mt-1 font-mono text-sm font-semibold text-white">SSO · 540 km</dd>
+                  </div>
+                  <div class="rounded-lg border border-telemetry bg-[#061326]/80 p-3">
+                    <dt class="font-mono text-[10px] text-[#A8B5C8]">INCLINATION</dt>
+                    <dd id="mc-telemetry-inc" class="mt-1 font-mono text-sm font-semibold text-white">97.5°</dd>
+                  </div>
+                  <div class="rounded-lg border border-telemetry bg-[#061326]/80 p-3">
+                    <dt class="font-mono text-[10px] text-[#A8B5C8]">ORBITAL VELOCITY</dt>
+                    <dd id="mc-telemetry-vel" class="mt-1 font-mono text-sm font-semibold text-white">7.59 km/s</dd>
+                  </div>
+                  <div class="rounded-lg border border-telemetry bg-[#061326]/80 p-3">
+                    <dt class="font-mono text-[10px] text-[#A8B5C8]">BUS VOLTAGE</dt>
+                    <dd id="mc-telemetry-volt" class="mt-1 font-mono text-sm font-semibold text-white">28.4 V</dd>
+                  </div>
+                  <div class="rounded-lg border border-telemetry bg-[#061326]/80 p-3">
+                    <dt class="font-mono text-[10px] text-[#A8B5C8]">SOLAR ARRAY POWER</dt>
+                    <dd id="mc-telemetry-solar" class="mt-1 font-mono text-sm font-semibold text-white">412 W</dd>
+                  </div>
+                  <div class="rounded-lg border border-telemetry bg-[#061326]/80 p-3">
+                    <dt class="font-mono text-[10px] text-[#A8B5C8]">LINK SNR (SIM)</dt>
+                    <dd id="mc-telemetry-snr" class="mt-1 font-mono text-sm font-semibold text-[#91C7FF]">14.8 dB</dd>
+                  </div>
+                </dl>
+                <div class="mt-3 rounded-lg border border-telemetry bg-[#061326]/80 px-3 py-2.5 flex items-center justify-between">
+                  <span class="font-mono text-[10px] text-[#A8B5C8]">DOWNLINK CHANNEL</span>
+                  <span id="mc-telemetry-band" class="font-mono text-xs text-white">X-Band · 320 Mbps (Sim)</span>
+                </div>
+              </div>
+
+              <!-- Ground Station Communication Status -->
+              <div class="rounded-2xl border border-telemetry bg-[#08182B]/90 p-5">
+                <div class="flex items-center justify-between border-b border-telemetry pb-3">
+                  <h2 class="font-mono text-xs font-semibold tracking-[0.18em] text-[#91C7FF]">GROUND STATION LINKS</h2>
+                  <span class="font-mono text-[10px] text-[#A8B5C8]">DEMO NODES</span>
+                </div>
+                <div id="mc-station-list" class="mt-4 space-y-2.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="assets/js/pages/mission-control-page.js"></script>
+</body>
+</html>
