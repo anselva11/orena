@@ -359,7 +359,7 @@
     </section>
 
     <!-- =========================================================
-         MISSION CONTROL PREVIEW (CLEARLY LABELED DEMO)
+         MISSION CONTROL PREVIEW (CELESTRAK GP + SGP4 ORBITAL VIEW)
          ========================================================= -->
     <section id="mission-control-preview" class="relative border-t border-telemetry bg-[#020713] py-24 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -368,8 +368,8 @@
           <div data-reveal class="min-w-0 lg:col-span-5">
             <div class="flex flex-wrap items-center gap-3">
               <span class="eyebrow-tag">INTERFACE PREVIEW</span>
-              <span class="rounded border border-[#4A9EFF]/40 bg-[#4A9EFF]/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-[#91C7FF]">
-                DEMO · SIMULATED DATA
+              <span id="mc-preview-source-badge" class="rounded border border-[#4A9EFF]/40 bg-[#4A9EFF]/10 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.16em] text-[#91C7FF]">
+                CELESTRAK GP LIVE
               </span>
             </div>
 
@@ -377,25 +377,25 @@
               MISSION CONTROL CENTER
             </h2>
             <p class="mt-4 text-base leading-relaxed text-[#A8B5C8]">
-              Monitor satellite operations, orbital movements, mission updates, and communication systems through an integrated monitoring interface.
+              Monitor orbital trajectories, real-time solar terminator illumination, pass acquisition windows, and ground station visibility through an integrated 3D orbital interface.
             </p>
             <p class="mt-3 text-xs leading-relaxed text-[#A8B5C8]/80">
-              Demonstration preview illustrating ORENA's telemetry interface architecture using simulated orbital tracks and sample pass parameters.
+              Powered by public GP orbital elements from <span class="text-[#91C7FF]">celestrak.org/NORAD/elements/gp.php</span> propagated with SGP4. Drag the globe to inspect Earth in 3D.
             </p>
 
             <div class="mt-8 grid grid-cols-2 gap-4">
               <div class="rounded-xl border border-telemetry bg-[#08182B]/70 p-4">
-                <div class="font-mono text-[10px] tracking-[0.16em] text-[#A8B5C8]">SIMULATED PASS COUNTDOWN</div>
-                <div id="mc-preview-countdown" class="mt-1.5 font-mono text-2xl font-semibold text-white">T-00:18:44</div>
-                <div class="mt-1 font-mono text-[10px] text-[#91C7FF]">ORENA-EO-1 (DEMO)</div>
+                <div class="font-mono text-[10px] tracking-[0.16em] text-[#A8B5C8]">NEXT STATION PASS (SGP4)</div>
+                <div id="mc-preview-countdown" class="mt-1.5 font-mono text-2xl font-semibold text-white">T-00:00:00</div>
+                <div id="mc-preview-sat-label" class="mt-1 font-mono text-[10px] text-[#91C7FF]">ISS (ZARYA) · NORAD 25544</div>
               </div>
               <div class="rounded-xl border border-telemetry bg-[#08182B]/70 p-4">
-                <div class="font-mono text-[10px] tracking-[0.16em] text-[#A8B5C8]">GROUND LINK (SIMULATED)</div>
+                <div class="font-mono text-[10px] tracking-[0.16em] text-[#A8B5C8]">TARGET GROUND NODE</div>
                 <div class="mt-1.5 flex items-center gap-2 font-mono text-sm font-semibold text-white">
                   <span class="h-2 w-2 rounded-full bg-[#4A9EFF] shadow-[0_0_8px_#4A9EFF]"></span>
-                  <span>SVALBARD NODE</span>
+                  <span id="mc-preview-station">SVALBARD STATION</span>
                 </div>
-                <div class="mt-1 font-mono text-[10px] text-[#A8B5C8]">X-BAND · NOMINAL (DEMO)</div>
+                <div id="mc-preview-station-meta" class="mt-1 font-mono text-[10px] text-[#A8B5C8]">NEXT AOS · COMPUTING</div>
               </div>
             </div>
 
@@ -407,40 +407,40 @@
             </div>
           </div>
 
-          <!-- Right Orbital Ground-Track Preview Panel -->
+          <!-- Right 3D Orbital Globe Preview Panel -->
           <div data-reveal data-reveal-delay="0.12" class="min-w-0 lg:col-span-7">
             <div class="overflow-hidden rounded-2xl border border-telemetry bg-[#08182B]/90 shadow-[0_28px_80px_-24px_rgba(74,158,255,0.25)]">
               <!-- Top Telemetry Bar -->
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-telemetry bg-[#061326] px-5 py-3.5">
                 <div class="flex items-center gap-2.5">
                   <span class="h-2 w-2 rounded-full bg-[#4A9EFF]"></span>
-                  <span class="font-mono text-xs tracking-[0.14em] text-white">ORBITAL TRACKING PREVIEW</span>
+                  <span class="font-mono text-xs tracking-[0.14em] text-white">3D ORBITAL EARTH TRACKER</span>
                 </div>
                 <div class="flex items-center gap-4 font-mono text-[11px] text-[#A8B5C8]">
-                  <span>LAT <strong id="mc-preview-lat" class="text-white">+34.2°</strong></span>
-                  <span>LON <strong id="mc-preview-lon" class="text-white">+18.6°</strong></span>
-                  <span class="rounded bg-[#4A9EFF]/15 px-2 py-0.5 text-[10px] text-[#91C7FF]">DEMO ONLY</span>
+                  <span>LAT <strong id="mc-preview-lat" class="text-white">--</strong></span>
+                  <span>LON <strong id="mc-preview-lon" class="text-white">--</strong></span>
+                  <span class="rounded bg-[#4A9EFF]/15 px-2 py-0.5 text-[10px] text-[#91C7FF]">SGP4 · DRAG 3D</span>
                 </div>
               </div>
 
-              <!-- Ground-Track Canvas -->
-              <div class="relative h-64 w-full sm:h-80">
-                <canvas id="mc-preview-canvas" class="h-full w-full block" aria-label="Simulated orbital ground track map demonstration"></canvas>
+              <!-- 3D Orthographic Globe Canvas -->
+              <div class="relative h-72 w-full sm:h-96">
+                <canvas id="mc-preview-canvas" class="h-full w-full block" aria-label="Interactive 3D orbital Earth tracking globe"></canvas>
               </div>
 
               <!-- Bottom Indicator Strip -->
               <div class="grid grid-cols-1 divide-y divide-[rgba(120,170,230,0.20)] border-t border-telemetry bg-[#061326]/90 px-4 py-3 text-left sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 <div class="py-1.5 sm:py-0 sm:px-2">
-                  <div class="font-mono text-[10px] text-[#A8B5C8]">ORBIT (DEMO)</div>
-                  <div class="mt-0.5 font-mono text-xs font-medium text-white">SSO · 540 km</div>
+                  <div class="font-mono text-[10px] text-[#A8B5C8]">ORBIT ALTITUDE</div>
+                  <div id="mc-preview-orbit" class="mt-0.5 font-mono text-xs font-medium text-white">LEO · -- km</div>
                 </div>
                 <div class="py-1.5 sm:py-0 sm:px-3">
-                  <div class="font-mono text-[10px] text-[#A8B5C8]">VELOCITY (SIM)</div>
-                  <div class="mt-0.5 font-mono text-xs font-medium text-white">7.59 km/s</div>
+                  <div class="font-mono text-[10px] text-[#A8B5C8]">ORBITAL VELOCITY</div>
+                  <div id="mc-preview-vel" class="mt-0.5 font-mono text-xs font-medium text-white">-- km/s</div>
                 </div>
                 <div class="py-1.5 sm:py-0 sm:px-3">
-                  <div class="font-mono text-[10px] text-[#A8B5C8]">BUS TELEMETRY</div>
-                  <div class="mt-0.5 font-mono text-xs font-medium text-[#91C7FF]">28.4 V · SIMULATED</div>
+                  <div class="font-mono text-[10px] text-[#A8B5C8]">ILLUMINATION</div>
+                  <div id="mc-preview-illum" class="mt-0.5 font-mono text-xs font-medium text-[#91C7FF]">SUNLIT · SGP4</div>
                 </div>
               </div>
             </div>
