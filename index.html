@@ -11,14 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body class="bg-[#020713] text-white antialiased">
+<body class="bg-white text-[#0B1324] antialiased">
   <div id="site-navbar"></div>
 
   <main id="main-content">
     <!-- =========================================================
-         HERO SECTION — ANIMATED SPACE BACKGROUND
+         HERO SECTION — CINEMATIC ANIMATED SPACE WINDOW
          ========================================================= -->
-    <section id="hero-section" class="relative flex min-h-screen items-center overflow-hidden bg-[#020713] pt-24 pb-20 lg:h-screen lg:min-h-[760px]">
+    <section id="hero-section" class="relative flex min-h-screen items-center overflow-hidden bg-[#020713] pt-24 pb-20 text-white lg:h-screen lg:min-h-[760px]">
       <!-- Layer 1: Multi-layer Starfield Canvas -->
       <canvas id="hero-stars" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
 
@@ -40,11 +40,8 @@
               <stop offset="100%" stop-color="#91C7FF" stop-opacity="0" />
             </linearGradient>
           </defs>
-          <!-- Primary high orbital arc passing behind satellite -->
           <ellipse cx="960" cy="790" rx="860" ry="440" transform="rotate(-14 960 790)" stroke="url(#orbit-grad-1)" stroke-width="1.2" stroke-dasharray="6 8" />
-          <!-- Secondary fine orbital trajectory -->
           <ellipse cx="900" cy="840" rx="1020" ry="520" transform="rotate(-8 900 840)" stroke="url(#orbit-grad-2)" stroke-width="1" />
-          <!-- Orbital telemetry reference node -->
           <circle cx="536" cy="402" r="3" fill="#91C7FF" opacity="0.7" />
           <circle cx="1210" cy="240" r="2.5" fill="#4A9EFF" opacity="0.6" />
         </svg>
@@ -59,7 +56,6 @@
         class="pointer-events-none absolute right-1 top-20 z-10 w-[210px] opacity-85 sm:right-[2%] sm:top-[16%] sm:w-[420px] sm:opacity-100 lg:right-[4%] lg:top-[15%] lg:w-[540px] xl:w-[600px]"
         aria-hidden="true">
         <div class="relative">
-          <!-- Subtle electric-blue orbital glow behind satellite -->
           <div class="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4A9EFF]/20 blur-3xl"></div>
           <img
             id="hero-satellite-img"
@@ -70,7 +66,6 @@
             class="relative h-auto w-full select-none object-contain opacity-95"
             fetchpriority="high"
           />
-          <!-- Optical/RF telemetry pulse node -->
           <span class="absolute left-[56%] top-[34%] flex h-3 w-3 items-center justify-center">
             <span class="beacon-ring absolute inline-flex h-full w-full rounded-full bg-[#91C7FF]"></span>
             <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#FFFFFF] shadow-[0_0_10px_#4A9EFF]"></span>
@@ -81,7 +76,7 @@
       <!-- Hero Foreground Content -->
       <div class="relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
-          <div data-hero-stagger class="eyebrow-tag">
+          <div data-hero-stagger class="eyebrow-tag eyebrow-tag-dark">
             SPACE TECHNOLOGY | BEYOND BOUNDARIES
           </div>
 
@@ -96,11 +91,11 @@
           </p>
 
           <div data-hero-stagger class="mt-9 flex flex-wrap items-center gap-4">
-            <a href="about.html" class="btn-primary">
+            <a href="about.html" class="btn-hero-primary">
               <span>Discover ORENA</span>
               <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>
-            <a href="solutions.html" class="btn-outline">
+            <a href="solutions.html" class="btn-hero-outline">
               <span>Explore Our Solutions</span>
               <i data-lucide="compass" class="h-4 w-4 text-[#91C7FF]"></i>
             </a>
@@ -118,17 +113,17 @@
     </section>
 
     <!-- =========================================================
-         OUR DIVISIONS — TWO PILLARS
+         OUR DIVISIONS — CLEAN WHITE CORPORATE UI
          ========================================================= -->
-    <section id="divisions" class="relative border-t border-telemetry bg-[#020713] py-24 sm:py-28">
-      <div class="pointer-events-none absolute inset-0 orbital-grid-bg opacity-45" aria-hidden="true"></div>
+    <section id="divisions" class="relative bg-white py-24 sm:py-28">
+      <div class="pointer-events-none absolute inset-0 orbital-grid-bg opacity-65" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-reveal class="max-w-3xl">
           <span class="eyebrow-tag">OUR DIVISIONS</span>
-          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-[#0B1324] sm:text-5xl">
             TWO PILLARS. ONE GREATER VISION.
           </h2>
-          <p class="mt-4 text-base leading-relaxed text-[#A8B5C8] sm:text-lg">
+          <p class="mt-4 text-base leading-relaxed text-[#475569] sm:text-lg">
             ORENA operates through two specialized divisions, combining space intelligence and advanced satellite engineering to create innovative solutions.
           </p>
         </div>
@@ -145,38 +140,38 @@
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#08182B] via-[#08182B]/40 to-transparent"></div>
-              <div class="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-[#91C7FF]/30 bg-[#020713]/75 px-3.5 py-1 font-mono text-[11px] tracking-[0.18em] text-[#91C7FF] backdrop-blur-md">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B1324]/70 via-transparent to-transparent"></div>
+              <div class="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/90 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#1D4ED8] backdrop-blur-md shadow-sm">
                 DIVISION 01
               </div>
             </div>
 
             <div class="flex flex-1 flex-col justify-between p-7 sm:p-9">
               <div>
-                <h3 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">SPACE DATA &amp; INTELLIGENCE</h3>
-                <p class="mt-3 text-sm leading-relaxed text-[#A8B5C8] sm:text-base">
+                <h3 class="text-2xl font-bold tracking-tight text-[#0B1324] sm:text-3xl">SPACE DATA &amp; INTELLIGENCE</h3>
+                <p class="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
                   Transforming multi-sensor orbital observations into high-precision geospatial, maritime, and environmental intelligence.
                 </p>
 
                 <ul class="mt-6 grid gap-2.5 border-t border-telemetry pt-6 sm:grid-cols-2">
-                  <li class="flex items-center gap-2.5 text-sm text-white/90">
-                    <i data-lucide="globe" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324]">
+                    <i data-lucide="globe" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>Earth Observation</span>
                   </li>
-                  <li class="flex items-center gap-2.5 text-sm text-white/90">
-                    <i data-lucide="scan-eye" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324]">
+                    <i data-lucide="scan-eye" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>Satellite Imagery Analytics</span>
                   </li>
-                  <li class="flex items-center gap-2.5 text-sm text-white/90">
-                    <i data-lucide="compass" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324]">
+                    <i data-lucide="compass" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>Maritime Intelligence</span>
                   </li>
-                  <li class="flex items-center gap-2.5 text-sm text-white/90">
-                    <i data-lucide="layers" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324]">
+                    <i data-lucide="layers" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>Geospatial Intelligence</span>
                   </li>
-                  <li class="flex items-center gap-2.5 text-sm text-white/90 sm:col-span-2">
-                    <i data-lucide="leaf" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324] sm:col-span-2">
+                    <i data-lucide="leaf" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>Environmental Monitoring</span>
                   </li>
                 </ul>
@@ -185,7 +180,7 @@
               <div class="mt-8">
                 <a href="divisions.html#space-data-intelligence" class="btn-outline group/btn">
                   <span>Explore Division</span>
-                  <i data-lucide="arrow-right" class="h-4 w-4 text-[#91C7FF] transition-transform group-hover/btn:translate-x-1"></i>
+                  <i data-lucide="arrow-right" class="h-4 w-4 text-[#1D4ED8] transition-transform group-hover/btn:translate-x-1"></i>
                 </a>
               </div>
             </div>
@@ -202,38 +197,38 @@
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#08182B] via-[#08182B]/40 to-transparent"></div>
-              <div class="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-[#91C7FF]/30 bg-[#020713]/75 px-3.5 py-1 font-mono text-[11px] tracking-[0.18em] text-[#91C7FF] backdrop-blur-md">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B1324]/70 via-transparent to-transparent"></div>
+              <div class="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/90 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#1D4ED8] backdrop-blur-md shadow-sm">
                 DIVISION 02
               </div>
             </div>
 
             <div class="flex flex-1 flex-col justify-between p-7 sm:p-9">
               <div>
-                <h3 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">SATELLITE TECHNOLOGY</h3>
-                <p class="mt-3 text-sm leading-relaxed text-[#A8B5C8] sm:text-base">
+                <h3 class="text-2xl font-bold tracking-tight text-[#0B1324] sm:text-3xl">SATELLITE TECHNOLOGY</h3>
+                <p class="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
                   Engineering modular spacecraft buses, CubeSat platforms, precision payload systems, and resilient ground infrastructure.
                 </p>
 
                 <ul class="mt-6 grid gap-2.5 border-t border-telemetry pt-6 sm:grid-cols-2">
-                  <li class="flex items-center gap-2.5 text-sm text-white/90">
-                    <i data-lucide="cpu" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324]">
+                    <i data-lucide="cpu" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>Satellite Engineering</span>
                   </li>
-                  <li class="flex items-center gap-2.5 text-sm text-white/90">
-                    <i data-lucide="box" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324]">
+                    <i data-lucide="box" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>CubeSat Development</span>
                   </li>
-                  <li class="flex items-center gap-2.5 text-sm text-white/90">
-                    <i data-lucide="aperture" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324]">
+                    <i data-lucide="aperture" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>Payload Systems</span>
                   </li>
-                  <li class="flex items-center gap-2.5 text-sm text-white/90">
-                    <i data-lucide="radar" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324]">
+                    <i data-lucide="radar" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>Ground Station Systems</span>
                   </li>
-                  <li class="flex items-center gap-2.5 text-sm text-white/90 sm:col-span-2">
-                    <i data-lucide="radio" class="h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                  <li class="flex items-center gap-2.5 text-sm font-medium text-[#0B1324] sm:col-span-2">
+                    <i data-lucide="radio" class="h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                     <span>Satellite Communication Technology</span>
                   </li>
                 </ul>
@@ -242,7 +237,7 @@
               <div class="mt-8">
                 <a href="divisions.html#satellite-technology" class="btn-outline group/btn">
                   <span>Explore Division</span>
-                  <i data-lucide="arrow-right" class="h-4 w-4 text-[#91C7FF] transition-transform group-hover/btn:translate-x-1"></i>
+                  <i data-lucide="arrow-right" class="h-4 w-4 text-[#1D4ED8] transition-transform group-hover/btn:translate-x-1"></i>
                 </a>
               </div>
             </div>
@@ -254,16 +249,16 @@
     <!-- =========================================================
          OUR CAPABILITIES — END-TO-END SPACE SOLUTIONS
          ========================================================= -->
-    <section id="capabilities" class="relative border-t border-telemetry bg-[#061326] py-24 sm:py-28">
+    <section id="capabilities" class="relative border-t border-telemetry bg-[#F4F7FC] py-24 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-reveal class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div class="max-w-2xl">
             <span class="eyebrow-tag">OUR CAPABILITIES</span>
-            <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h2 class="mt-4 text-3xl font-bold tracking-tight text-[#0B1324] sm:text-5xl">
               END-TO-END SPACE SOLUTIONS
             </h2>
           </div>
-          <a href="solutions.html" class="inline-flex items-center gap-2 text-sm font-medium text-[#91C7FF] transition-colors hover:text-white">
+          <a href="solutions.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] transition-colors hover:text-[#0B1324]">
             <span>View Full Solutions Catalogue</span>
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </a>
@@ -272,16 +267,16 @@
         <div data-stagger-group class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           <a href="solutions.html#earth-observation" data-stagger-item data-motion-card class="animated-border-card group rounded-xl p-7">
             <div class="flex items-center justify-between">
-              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#061326] text-[#4A9EFF]">
+              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#EFF6FF] text-[#1D4ED8]">
                 <i data-lucide="globe" class="h-5 w-5"></i>
               </div>
-              <span class="font-mono text-xs text-[#A8B5C8]/60">01</span>
+              <span class="font-mono text-xs text-[#64748B]">01</span>
             </div>
-            <h3 class="mt-6 text-xl font-semibold text-white">Earth Observation &amp; Analytics</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+            <h3 class="mt-6 text-xl font-semibold text-[#0B1324]">Earth Observation &amp; Analytics</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
               High-revisit orbital imaging paired with automated spectral and change-detection pipelines for global visibility.
             </p>
-            <div class="mt-6 inline-flex items-center gap-2 text-xs font-medium text-[#91C7FF] opacity-80 transition-opacity group-hover:opacity-100">
+            <div class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#1D4ED8]">
               <span>Explore capability</span>
               <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
             </div>
@@ -289,16 +284,16 @@
 
           <a href="solutions.html#satellite-systems" data-stagger-item data-motion-card class="animated-border-card group rounded-xl p-7">
             <div class="flex items-center justify-between">
-              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#061326] text-[#4A9EFF]">
+              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#EFF6FF] text-[#1D4ED8]">
                 <i data-lucide="cpu" class="h-5 w-5"></i>
               </div>
-              <span class="font-mono text-xs text-[#A8B5C8]/60">02</span>
+              <span class="font-mono text-xs text-[#64748B]">02</span>
             </div>
-            <h3 class="mt-6 text-xl font-semibold text-white">Satellite Systems &amp; Payloads</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+            <h3 class="mt-6 text-xl font-semibold text-[#0B1324]">Satellite Systems &amp; Payloads</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
               Modular spacecraft buses, CubeSat platforms, and precision optical payloads engineered for demanding orbital missions.
             </p>
-            <div class="mt-6 inline-flex items-center gap-2 text-xs font-medium text-[#91C7FF] opacity-80 transition-opacity group-hover:opacity-100">
+            <div class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#1D4ED8]">
               <span>Explore capability</span>
               <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
             </div>
@@ -306,16 +301,16 @@
 
           <a href="solutions.html#ground-station" data-stagger-item data-motion-card class="animated-border-card group rounded-xl p-7">
             <div class="flex items-center justify-between">
-              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#061326] text-[#4A9EFF]">
+              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#EFF6FF] text-[#1D4ED8]">
                 <i data-lucide="radar" class="h-5 w-5"></i>
               </div>
-              <span class="font-mono text-xs text-[#A8B5C8]/60">03</span>
+              <span class="font-mono text-xs text-[#64748B]">03</span>
             </div>
-            <h3 class="mt-6 text-xl font-semibold text-white">Ground Station Systems</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+            <h3 class="mt-6 text-xl font-semibold text-[#0B1324]">Ground Station Systems</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
               Automated multi-band tracking stations and mission scheduling architecture connecting orbit to terrestrial networks.
             </p>
-            <div class="mt-6 inline-flex items-center gap-2 text-xs font-medium text-[#91C7FF] opacity-80 transition-opacity group-hover:opacity-100">
+            <div class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#1D4ED8]">
               <span>Explore capability</span>
               <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
             </div>
@@ -323,16 +318,16 @@
 
           <a href="solutions.html#satellite-communication" data-stagger-item data-motion-card class="animated-border-card group rounded-xl p-7">
             <div class="flex items-center justify-between">
-              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#061326] text-[#4A9EFF]">
+              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#EFF6FF] text-[#1D4ED8]">
                 <i data-lucide="radio" class="h-5 w-5"></i>
               </div>
-              <span class="font-mono text-xs text-[#A8B5C8]/60">04</span>
+              <span class="font-mono text-xs text-[#64748B]">04</span>
             </div>
-            <h3 class="mt-6 text-xl font-semibold text-white">Space Communication Technology</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+            <h3 class="mt-6 text-xl font-semibold text-[#0B1324]">Space Communication Technology</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
               Software-defined RF transceivers and optical cross-link architectures built for resilient orbital connectivity.
             </p>
-            <div class="mt-6 inline-flex items-center gap-2 text-xs font-medium text-[#91C7FF] opacity-80 transition-opacity group-hover:opacity-100">
+            <div class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#1D4ED8]">
               <span>Explore capability</span>
               <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
             </div>
@@ -340,16 +335,16 @@
 
           <a href="solutions.html#geospatial-intelligence" data-stagger-item data-motion-card class="animated-border-card group rounded-xl p-7 md:col-span-2 lg:col-span-2">
             <div class="flex items-center justify-between">
-              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#061326] text-[#4A9EFF]">
+              <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-telemetry bg-[#EFF6FF] text-[#1D4ED8]">
                 <i data-lucide="layers" class="h-5 w-5"></i>
               </div>
-              <span class="font-mono text-xs text-[#A8B5C8]/60">05</span>
+              <span class="font-mono text-xs text-[#64748B]">05</span>
             </div>
-            <h3 class="mt-6 text-xl font-semibold text-white">Geospatial Intelligence</h3>
-            <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#A8B5C8]">
+            <h3 class="mt-6 text-xl font-semibold text-[#0B1324]">Geospatial Intelligence</h3>
+            <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#475569]">
               Multi-source spatial fusion delivering maritime awareness, critical infrastructure oversight, and longitudinal environmental insight across land and sea.
             </p>
-            <div class="mt-6 inline-flex items-center gap-2 text-xs font-medium text-[#91C7FF] opacity-80 transition-opacity group-hover:opacity-100">
+            <div class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#1D4ED8]">
               <span>Explore capability</span>
               <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
             </div>
@@ -359,43 +354,43 @@
     </section>
 
     <!-- =========================================================
-         MISSION CONTROL PREVIEW (CELESTRAK GP + SGP4 ORBITAL VIEW)
+         MISSION CONTROL PREVIEW (CELESTRAK GP + 3D GLOBE)
          ========================================================= -->
-    <section id="mission-control-preview" class="relative border-t border-telemetry bg-[#020713] py-24 sm:py-28">
+    <section id="mission-control-preview" class="relative border-t border-telemetry bg-white py-24 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-12">
           <!-- Left Copy -->
           <div data-reveal class="min-w-0 lg:col-span-5">
             <div class="flex flex-wrap items-center gap-3">
               <span class="eyebrow-tag">INTERFACE PREVIEW</span>
-              <span id="mc-preview-source-badge" class="rounded border border-[#4A9EFF]/40 bg-[#4A9EFF]/10 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.16em] text-[#91C7FF]">
+              <span id="mc-preview-source-badge" class="rounded border border-[#2563EB]/25 bg-[#EFF6FF] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#1D4ED8]">
                 CELESTRAK GP LIVE
               </span>
             </div>
 
-            <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h2 class="mt-4 text-3xl font-bold tracking-tight text-[#0B1324] sm:text-5xl">
               MISSION CONTROL CENTER
             </h2>
-            <p class="mt-4 text-base leading-relaxed text-[#A8B5C8]">
+            <p class="mt-4 text-base leading-relaxed text-[#475569]">
               Monitor orbital trajectories, real-time solar terminator illumination, pass acquisition windows, and ground station visibility through an integrated 3D orbital interface.
             </p>
-            <p class="mt-3 text-xs leading-relaxed text-[#A8B5C8]/80">
-              Powered by public GP orbital elements from <span class="text-[#91C7FF]">celestrak.org/NORAD/elements/gp.php</span> propagated with SGP4. Drag the globe to inspect Earth in 3D.
+            <p class="mt-3 text-xs leading-relaxed text-[#64748B]">
+              Powered by public GP orbital elements from <span class="font-medium text-[#1D4ED8]">celestrak.org/NORAD/elements/gp.php</span> propagated with SGP4. Drag the globe to inspect Earth in 3D.
             </p>
 
             <div class="mt-8 grid grid-cols-2 gap-4">
-              <div class="rounded-xl border border-telemetry bg-[#08182B]/70 p-4">
-                <div class="font-mono text-[10px] tracking-[0.16em] text-[#A8B5C8]">NEXT STATION PASS (SGP4)</div>
-                <div id="mc-preview-countdown" class="mt-1.5 font-mono text-2xl font-semibold text-white">T-00:00:00</div>
-                <div id="mc-preview-sat-label" class="mt-1 font-mono text-[10px] text-[#91C7FF]">ISS (ZARYA) · NORAD 25544</div>
+              <div class="rounded-xl border border-telemetry bg-[#F8FAFC] p-4">
+                <div class="font-mono text-[10px] tracking-[0.16em] text-[#64748B]">NEXT STATION PASS (SGP4)</div>
+                <div id="mc-preview-countdown" class="mt-1.5 font-mono text-2xl font-semibold text-[#0B1324]">T-00:00:00</div>
+                <div id="mc-preview-sat-label" class="mt-1 font-mono text-[10px] font-medium text-[#1D4ED8]">ISS (ZARYA) · NORAD 25544</div>
               </div>
-              <div class="rounded-xl border border-telemetry bg-[#08182B]/70 p-4">
-                <div class="font-mono text-[10px] tracking-[0.16em] text-[#A8B5C8]">TARGET GROUND NODE</div>
-                <div class="mt-1.5 flex items-center gap-2 font-mono text-sm font-semibold text-white">
-                  <span class="h-2 w-2 rounded-full bg-[#4A9EFF] shadow-[0_0_8px_#4A9EFF]"></span>
+              <div class="rounded-xl border border-telemetry bg-[#F8FAFC] p-4">
+                <div class="font-mono text-[10px] tracking-[0.16em] text-[#64748B]">TARGET GROUND NODE</div>
+                <div class="mt-1.5 flex items-center gap-2 font-mono text-sm font-semibold text-[#0B1324]">
+                  <span class="h-2 w-2 rounded-full bg-[#1D4ED8]"></span>
                   <span id="mc-preview-station">SVALBARD STATION</span>
                 </div>
-                <div id="mc-preview-station-meta" class="mt-1 font-mono text-[10px] text-[#A8B5C8]">NEXT AOS · COMPUTING</div>
+                <div id="mc-preview-station-meta" class="mt-1 font-mono text-[10px] text-[#475569]">NEXT AOS · COMPUTING</div>
               </div>
             </div>
 
@@ -409,38 +404,35 @@
 
           <!-- Right 3D Orbital Globe Preview Panel -->
           <div data-reveal data-reveal-delay="0.12" class="min-w-0 lg:col-span-7">
-            <div class="overflow-hidden rounded-2xl border border-telemetry bg-[#08182B]/90 shadow-[0_28px_80px_-24px_rgba(74,158,255,0.25)]">
-              <!-- Top Telemetry Bar -->
-              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-telemetry bg-[#061326] px-5 py-3.5">
+            <div class="overflow-hidden rounded-2xl border border-telemetry bg-white shadow-[0_24px_60px_-24px_rgba(15,23,42,0.16)]">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-telemetry bg-[#F8FAFC] px-5 py-3.5">
                 <div class="flex items-center gap-2.5">
-                  <span class="h-2 w-2 rounded-full bg-[#4A9EFF]"></span>
-                  <span class="font-mono text-xs tracking-[0.14em] text-white">3D ORBITAL EARTH TRACKER</span>
+                  <span class="h-2 w-2 rounded-full bg-[#1D4ED8]"></span>
+                  <span class="font-mono text-xs font-semibold tracking-[0.14em] text-[#0B1324]">3D ORBITAL EARTH TRACKER</span>
                 </div>
-                <div class="flex items-center gap-4 font-mono text-[11px] text-[#A8B5C8]">
-                  <span>LAT <strong id="mc-preview-lat" class="text-white">--</strong></span>
-                  <span>LON <strong id="mc-preview-lon" class="text-white">--</strong></span>
-                  <span class="rounded bg-[#4A9EFF]/15 px-2 py-0.5 text-[10px] text-[#91C7FF]">SGP4 · DRAG 3D</span>
+                <div class="flex items-center gap-4 font-mono text-[11px] text-[#475569]">
+                  <span>LAT <strong id="mc-preview-lat" class="text-[#0B1324]">--</strong></span>
+                  <span>LON <strong id="mc-preview-lon" class="text-[#0B1324]">--</strong></span>
+                  <span class="rounded bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-semibold text-[#1D4ED8]">SGP4 · DRAG 3D</span>
                 </div>
               </div>
 
-              <!-- 3D Orthographic Globe Canvas -->
               <div class="relative h-72 w-full sm:h-96">
                 <canvas id="mc-preview-canvas" class="h-full w-full block" aria-label="Interactive 3D orbital Earth tracking globe"></canvas>
               </div>
 
-              <!-- Bottom Indicator Strip -->
-              <div class="grid grid-cols-1 divide-y divide-[rgba(120,170,230,0.20)] border-t border-telemetry bg-[#061326]/90 px-4 py-3 text-left sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div class="grid grid-cols-1 divide-y divide-slate-200 border-t border-telemetry bg-[#F8FAFC] px-4 py-3 text-left sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 <div class="py-1.5 sm:py-0 sm:px-2">
-                  <div class="font-mono text-[10px] text-[#A8B5C8]">ORBIT ALTITUDE</div>
-                  <div id="mc-preview-orbit" class="mt-0.5 font-mono text-xs font-medium text-white">LEO · -- km</div>
+                  <div class="font-mono text-[10px] text-[#64748B]">ORBIT ALTITUDE</div>
+                  <div id="mc-preview-orbit" class="mt-0.5 font-mono text-xs font-semibold text-[#0B1324]">LEO · -- km</div>
                 </div>
                 <div class="py-1.5 sm:py-0 sm:px-3">
-                  <div class="font-mono text-[10px] text-[#A8B5C8]">ORBITAL VELOCITY</div>
-                  <div id="mc-preview-vel" class="mt-0.5 font-mono text-xs font-medium text-white">-- km/s</div>
+                  <div class="font-mono text-[10px] text-[#64748B]">ORBITAL VELOCITY</div>
+                  <div id="mc-preview-vel" class="mt-0.5 font-mono text-xs font-semibold text-[#0B1324]">-- km/s</div>
                 </div>
                 <div class="py-1.5 sm:py-0 sm:px-3">
-                  <div class="font-mono text-[10px] text-[#A8B5C8]">ILLUMINATION</div>
-                  <div id="mc-preview-illum" class="mt-0.5 font-mono text-xs font-medium text-[#91C7FF]">SUNLIT · SGP4</div>
+                  <div class="font-mono text-[10px] text-[#64748B]">ILLUMINATION</div>
+                  <div id="mc-preview-illum" class="mt-0.5 font-mono text-xs font-semibold text-[#1D4ED8]">SUNLIT · SGP4</div>
                 </div>
               </div>
             </div>
@@ -452,59 +444,59 @@
     <!-- =========================================================
          OUR IMPACT — QUALITATIVE IMPACT STATEMENTS
          ========================================================= -->
-    <section id="impact" class="relative border-t border-telemetry bg-[#061326] py-24 sm:py-28">
+    <section id="impact" class="relative border-t border-telemetry bg-[#F4F7FC] py-24 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-reveal class="max-w-3xl">
           <span class="eyebrow-tag">OUR IMPACT</span>
-          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-[#0B1324] sm:text-5xl">
             ADVANCING A CONNECTED PLANET
           </h2>
-          <p class="mt-4 text-base leading-relaxed text-[#A8B5C8] sm:text-lg">
+          <p class="mt-4 text-base leading-relaxed text-[#475569] sm:text-lg">
             ORENA is committed to advancing space technology through innovation, research, and intelligent satellite solutions.
           </p>
         </div>
 
         <div data-stagger-group class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div data-stagger-item class="rounded-xl border border-telemetry bg-[#08182B]/75 p-6">
+          <div data-stagger-item class="rounded-xl border border-telemetry bg-white p-6 shadow-xs">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] tracking-[0.18em] text-[#91C7FF]">STEWARDSHIP</span>
-              <i data-lucide="leaf" class="h-4 w-4 text-[#4A9EFF]"></i>
+              <span class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#1D4ED8]">STEWARDSHIP</span>
+              <i data-lucide="leaf" class="h-4 w-4 text-[#1D4ED8]"></i>
             </div>
-            <h3 class="mt-4 text-lg font-semibold text-white">Continuous Environmental Visibility</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+            <h3 class="mt-4 text-lg font-semibold text-[#0B1324]">Continuous Environmental Visibility</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
               Supporting climate researchers and coastal planners with persistent multi-spectral insight across changing ecosystems.
             </p>
           </div>
 
-          <div data-stagger-item class="rounded-xl border border-telemetry bg-[#08182B]/75 p-6">
+          <div data-stagger-item class="rounded-xl border border-telemetry bg-white p-6 shadow-xs">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] tracking-[0.18em] text-[#91C7FF]">CONNECTIVITY</span>
-              <i data-lucide="wifi" class="h-4 w-4 text-[#4A9EFF]"></i>
+              <span class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#1D4ED8]">CONNECTIVITY</span>
+              <i data-lucide="wifi" class="h-4 w-4 text-[#1D4ED8]"></i>
             </div>
-            <h3 class="mt-4 text-lg font-semibold text-white">Resilient Space-to-Ground Links</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+            <h3 class="mt-4 text-lg font-semibold text-[#0B1324]">Resilient Space-to-Ground Links</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
               Advancing RF and optical communication architectures that extend dependable links beyond terrestrial infrastructure.
             </p>
           </div>
 
-          <div data-stagger-item class="rounded-xl border border-telemetry bg-[#08182B]/75 p-6">
+          <div data-stagger-item class="rounded-xl border border-telemetry bg-white p-6 shadow-xs">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] tracking-[0.18em] text-[#91C7FF]">MARITIME</span>
-              <i data-lucide="compass" class="h-4 w-4 text-[#4A9EFF]"></i>
+              <span class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#1D4ED8]">MARITIME</span>
+              <i data-lucide="compass" class="h-4 w-4 text-[#1D4ED8]"></i>
             </div>
-            <h3 class="mt-4 text-lg font-semibold text-white">Transparent Ocean Corridors</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+            <h3 class="mt-4 text-lg font-semibold text-[#0B1324]">Transparent Ocean Corridors</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
               Improving maritime safety and offshore infrastructure oversight through wide-area orbital observation and correlation.
             </p>
           </div>
 
-          <div data-stagger-item class="rounded-xl border border-telemetry bg-[#08182B]/75 p-6">
+          <div data-stagger-item class="rounded-xl border border-telemetry bg-white p-6 shadow-xs">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] tracking-[0.18em] text-[#91C7FF]">ENGINEERING</span>
-              <i data-lucide="cpu" class="h-4 w-4 text-[#4A9EFF]"></i>
+              <span class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#1D4ED8]">ENGINEERING</span>
+              <i data-lucide="cpu" class="h-4 w-4 text-[#1D4ED8]"></i>
             </div>
-            <h3 class="mt-4 text-lg font-semibold text-white">Accessible Modular Spacecraft</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+            <h3 class="mt-4 text-lg font-semibold text-[#0B1324]">Accessible Modular Spacecraft</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
               Lowering barriers to orbital research and dedicated missions through standardized CubeSat buses and streamlined integration.
             </p>
           </div>
@@ -515,16 +507,16 @@
     <!-- =========================================================
          LATEST INSIGHTS
          ========================================================= -->
-    <section id="insights" class="relative border-t border-telemetry bg-[#020713] py-24 sm:py-28">
+    <section id="insights" class="relative border-t border-telemetry bg-white py-24 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-reveal class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span class="eyebrow-tag">EDITORIAL &amp; RESEARCH</span>
-            <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h2 class="mt-4 text-3xl font-bold tracking-tight text-[#0B1324] sm:text-5xl">
               INSIGHTS &amp; UPDATES
             </h2>
           </div>
-          <a href="news.html" class="inline-flex items-center gap-2 text-sm font-medium text-[#91C7FF] transition-colors hover:text-white">
+          <a href="news.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] transition-colors hover:text-[#0B1324]">
             <span>All Insights</span>
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </a>
@@ -542,24 +534,23 @@
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#08182B] via-transparent to-transparent"></div>
             </a>
             <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
               <div>
-                <div class="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em] text-[#91C7FF]">
+                <div class="flex items-center justify-between gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#1D4ED8]">
                   <span>SPACE DATA &amp; INTELLIGENCE</span>
-                  <span class="text-[#A8B5C8]">Editorial Brief · 01</span>
+                  <span class="text-[#64748B]">Editorial Brief · 01</span>
                 </div>
-                <h3 class="mt-3 text-xl font-bold text-white transition-colors group-hover:text-[#91C7FF]">
+                <h3 class="mt-3 text-xl font-bold text-[#0B1324] transition-colors group-hover:text-[#1D4ED8]">
                   <a href="article.html?slug=future-of-earth-observation">The Future of Earth Observation</a>
                 </h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+                <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
                   How higher revisit cadences, multi-sensor fusion, and onboard edge processing are shifting Earth observation to continuous awareness.
                 </p>
               </div>
               <div class="mt-6 pt-4 border-t border-telemetry flex items-center justify-between">
-                <span class="font-mono text-xs text-[#A8B5C8]">5 min read</span>
-                <a href="article.html?slug=future-of-earth-observation" class="inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-[#91C7FF]">
+                <span class="font-mono text-xs text-[#64748B]">5 min read</span>
+                <a href="article.html?slug=future-of-earth-observation" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1324] transition-colors hover:text-[#1D4ED8]">
                   <span>Read More</span>
                   <i data-lucide="arrow-right" class="h-4 w-4"></i>
                 </a>
@@ -578,24 +569,23 @@
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#08182B] via-transparent to-transparent"></div>
             </a>
             <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
               <div>
-                <div class="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em] text-[#91C7FF]">
+                <div class="flex items-center justify-between gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#1D4ED8]">
                   <span>SATELLITE TECHNOLOGY</span>
-                  <span class="text-[#A8B5C8]">Engineering Note · 02</span>
+                  <span class="text-[#64748B]">Engineering Note · 02</span>
                 </div>
-                <h3 class="mt-3 text-xl font-bold text-white transition-colors group-hover:text-[#91C7FF]">
+                <h3 class="mt-3 text-xl font-bold text-[#0B1324] transition-colors group-hover:text-[#1D4ED8]">
                   <a href="article.html?slug=advancing-satellite-communication">Advancing Satellite Communication</a>
                 </h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+                <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
                   Exploring software-defined RF payloads, multi-band ground networks, and optical inter-satellite links for orbital connectivity.
                 </p>
               </div>
               <div class="mt-6 pt-4 border-t border-telemetry flex items-center justify-between">
-                <span class="font-mono text-xs text-[#A8B5C8]">6 min read</span>
-                <a href="article.html?slug=advancing-satellite-communication" class="inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-[#91C7FF]">
+                <span class="font-mono text-xs text-[#64748B]">6 min read</span>
+                <a href="article.html?slug=advancing-satellite-communication" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1324] transition-colors hover:text-[#1D4ED8]">
                   <span>Read More</span>
                   <i data-lucide="arrow-right" class="h-4 w-4"></i>
                 </a>
@@ -614,24 +604,23 @@
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#08182B] via-transparent to-transparent"></div>
             </a>
             <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
               <div>
-                <div class="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em] text-[#91C7FF]">
+                <div class="flex items-center justify-between gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#1D4ED8]">
                   <span>GEOSPATIAL ANALYTICS</span>
-                  <span class="text-[#A8B5C8]">Systems Perspective · 03</span>
+                  <span class="text-[#64748B]">Systems Perspective · 03</span>
                 </div>
-                <h3 class="mt-3 text-xl font-bold text-white transition-colors group-hover:text-[#91C7FF]">
+                <h3 class="mt-3 text-xl font-bold text-[#0B1324] transition-colors group-hover:text-[#1D4ED8]">
                   <a href="article.html?slug=space-data-for-smarter-decisions">Space Data for Smarter Decisions</a>
                 </h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">
+                <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">
                   Bridging orbital sensing and operational intelligence so maritime, environmental, and infrastructure teams can act with clarity.
                 </p>
               </div>
               <div class="mt-6 pt-4 border-t border-telemetry flex items-center justify-between">
-                <span class="font-mono text-xs text-[#A8B5C8]">4 min read</span>
-                <a href="article.html?slug=space-data-for-smarter-decisions" class="inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-[#91C7FF]">
+                <span class="font-mono text-xs text-[#64748B]">4 min read</span>
+                <a href="article.html?slug=space-data-for-smarter-decisions" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1324] transition-colors hover:text-[#1D4ED8]">
                   <span>Read More</span>
                   <i data-lucide="arrow-right" class="h-4 w-4"></i>
                 </a>
@@ -643,26 +632,26 @@
     </section>
 
     <!-- =========================================================
-         CALL TO ACTION — EARTH HORIZON
+         CALL TO ACTION — CLEAN LIGHT HORIZON BAND
          ========================================================= -->
-    <section class="relative overflow-hidden border-t border-telemetry bg-[#020713] py-28 sm:py-36">
+    <section class="relative overflow-hidden border-t border-telemetry bg-[#F4F7FC] py-28 sm:py-32">
       <img
         src="assets/images/earth-horizon.webp"
-        alt="Earth horizon from orbit glowing with electric-blue atmospheric light"
+        alt="Earth horizon from orbit glowing with atmospheric light"
         width="1344"
         height="756"
         loading="lazy"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom opacity-65"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom opacity-15"
       />
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#020713] via-[#020713]/55 to-[#020713]/85" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F4F7FC] via-[#F4F7FC]/75 to-white" aria-hidden="true"></div>
       <div class="pointer-events-none absolute inset-0 radial-atmosphere" aria-hidden="true"></div>
 
       <div data-reveal class="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <span class="eyebrow-tag justify-center">PARTNERSHIPS &amp; MISSIONS</span>
-        <h2 class="mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h2 class="mt-5 text-3xl font-bold tracking-tight text-[#0B1324] sm:text-5xl lg:text-6xl">
           LET'S BUILD THE FUTURE TOGETHER.
         </h2>
-        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#A8B5C8] sm:text-lg">
+        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
           Partner with ORENA to explore new possibilities in space technology and satellite intelligence.
         </p>
         <div class="mt-9 flex justify-center">

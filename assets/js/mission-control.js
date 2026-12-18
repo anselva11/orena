@@ -393,8 +393,8 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Deep space background
-    ctx.fillStyle = '#020816';
+    // Clean aerospace slate-white canvas background
+    ctx.fillStyle = '#F1F6FC';
     ctx.fillRect(0, 0, w, h);
 
     const sun = getSolarSubpoint(now);
@@ -411,10 +411,10 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
     const selState = selectedSat ? states.get(selectedSat.noradId) : null;
 
     if (mode === '3d') {
-      // Subtle cosmos stars around globe
+      // Subtle telemetry dots around globe
       bgStars.forEach((st) => {
-        ctx.globalAlpha = st.a;
-        ctx.fillStyle = '#DCEBFF';
+        ctx.globalAlpha = st.a * 0.55;
+        ctx.fillStyle = '#64748B';
         ctx.beginPath();
         ctx.arc(st.rx * w, st.ry * h, st.r, 0, Math.PI * 2);
         ctx.fill();
@@ -443,17 +443,17 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
 
       const path = d3Geo.geoPath(projection, ctx);
 
-      // 1. Outer Atmospheric Rayleigh Glow
-      const atmosGlow = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.24);
-      atmosGlow.addColorStop(0, 'rgba(74, 158, 255, 0.36)');
-      atmosGlow.addColorStop(0.45, 'rgba(74, 158, 255, 0.14)');
-      atmosGlow.addColorStop(1, 'rgba(2, 8, 22, 0)');
+      // 1. Soft Sky-Blue Outer Atmospheric Halo
+      const atmosGlow = ctx.createRadialGradient(cx, cy, radius * 0.90, cx, cy, radius * 1.24);
+      atmosGlow.addColorStop(0, 'rgba(37, 99, 235, 0.18)');
+      atmosGlow.addColorStop(0.5, 'rgba(59, 130, 246, 0.07)');
+      atmosGlow.addColorStop(1, 'rgba(241, 246, 252, 0)');
       ctx.fillStyle = atmosGlow;
       ctx.beginPath();
       ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Spherical Ocean Base with 3D Solar-Offset Specular Gradient
+      // 2. Crisp Pearl-Blue Spherical Ocean Base
       const sunProj = projection([sun.lon, sun.lat]);
       const lightX = sunProj ? sunProj[0] : cx - radius * 0.35;
       const lightY = sunProj ? sunProj[1] : cy - radius * 0.35;
@@ -465,9 +465,9 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
         cy,
         radius * 1.04
       );
-      oceanGrad.addColorStop(0, '#0C2B52');
-      oceanGrad.addColorStop(0.55, '#061832');
-      oceanGrad.addColorStop(1, '#020B1B');
+      oceanGrad.addColorStop(0, '#FFFFFF');
+      oceanGrad.addColorStop(0.55, '#EAF2FC');
+      oceanGrad.addColorStop(1, '#D3E3F7');
 
       ctx.beginPath();
       path({ type: 'Sphere' });
@@ -484,36 +484,36 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
         // 3. Spherical Graticule
         ctx.beginPath();
         path(worldData.graticule);
-        ctx.strokeStyle = 'rgba(120, 170, 230, 0.11)';
+        ctx.strokeStyle = 'rgba(30, 64, 175, 0.09)';
         ctx.lineWidth = 0.7;
         ctx.stroke();
 
         // 4. Natural Earth 1:50m Landmasses
         ctx.beginPath();
         path(worldData.land);
-        ctx.fillStyle = '#133158';
+        ctx.fillStyle = '#C9DBEE';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(145, 199, 255, 0.44)';
+        ctx.strokeStyle = 'rgba(29, 78, 216, 0.45)';
         ctx.lineWidth = 0.85;
         ctx.stroke();
 
         // 5. Country Borders (1:110m)
         ctx.beginPath();
         path(worldData.borders);
-        ctx.strokeStyle = 'rgba(145, 199, 255, 0.14)';
+        ctx.strokeStyle = 'rgba(30, 64, 175, 0.16)';
         ctx.lineWidth = 0.55;
         ctx.stroke();
       }
 
-      // 6. Real-Time Solar Night Terminator Shadow
+      // 6. Real-Time Solar Night Terminator Shadow (subtle cool slate)
       ctx.beginPath();
       path(nightPolygon);
-      ctx.fillStyle = 'rgba(2, 7, 19, 0.56)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
       ctx.fill();
 
       ctx.beginPath();
       path(twilightRing);
-      ctx.fillStyle = 'rgba(2, 7, 19, 0.25)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.09)';
       ctx.fill();
 
       // 7. Ground Station Visibility Cones & Beacons
@@ -522,9 +522,9 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
         const cone = d3Geo.geoCircle().center([st.lon, st.lat]).radius(horizonDeg)();
         ctx.beginPath();
         path(cone);
-        ctx.fillStyle = 'rgba(74, 158, 255, 0.08)';
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.08)';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(74, 158, 255, 0.34)';
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.42)';
         ctx.lineWidth = 0.9;
         ctx.setLineDash([3, 3]);
         ctx.stroke();
@@ -534,7 +534,7 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
         if (pt) {
           ctx.beginPath();
           ctx.arc(pt[0], pt[1], 2.7, 0, Math.PI * 2);
-          ctx.fillStyle = '#91C7FF';
+          ctx.fillStyle = '#1D4ED8';
           ctx.fill();
         }
       });
@@ -545,16 +545,16 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
         const swath = d3Geo.geoCircle().center([selState.lon, selState.lat]).radius(swathDeg)();
         ctx.beginPath();
         path(swath);
-        ctx.fillStyle = 'rgba(74, 158, 255, 0.14)';
+        ctx.fillStyle = 'rgba(29, 78, 216, 0.12)';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(145, 199, 255, 0.65)';
+        ctx.strokeStyle = 'rgba(29, 78, 216, 0.65)';
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
         const track = buildOrbitTrack(selectedSat, now);
         ctx.beginPath();
         path({ type: 'LineString', coordinates: track.pastCoords });
-        ctx.strokeStyle = 'rgba(145, 199, 255, 0.42)';
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.42)';
         ctx.lineWidth = 1.4;
         ctx.setLineDash([4, 4]);
         ctx.stroke();
@@ -562,16 +562,16 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
 
         ctx.beginPath();
         path({ type: 'LineString', coordinates: track.futureCoords });
-        ctx.strokeStyle = '#91C7FF';
+        ctx.strokeStyle = '#1D4ED8';
         ctx.lineWidth = 2;
         ctx.stroke();
       }
 
       // 9. Inner Limb Atmospheric Rim Highlight
       const innerRim = ctx.createRadialGradient(cx, cy, radius * 0.84, cx, cy, radius);
-      innerRim.addColorStop(0, 'rgba(74, 158, 255, 0)');
-      innerRim.addColorStop(0.75, 'rgba(74, 158, 255, 0.18)');
-      innerRim.addColorStop(1, 'rgba(145, 199, 255, 0.62)');
+      innerRim.addColorStop(0, 'rgba(37, 99, 235, 0)');
+      innerRim.addColorStop(0.75, 'rgba(37, 99, 235, 0.08)');
+      innerRim.addColorStop(1, 'rgba(59, 130, 246, 0.25)');
       ctx.fillStyle = innerRim;
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -582,17 +582,16 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
       // 10. Crisp Sphere Edge Stroke
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(145, 199, 255, 0.45)';
+      ctx.strokeStyle = 'rgba(29, 78, 216, 0.30)';
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      // 11. Draw Elevated 3D Orbital Track & Satellite Markers (can extend slightly above limb!)
+      // 11. Draw Elevated 3D Orbital Track & Satellite Markers
       satellites.forEach((sat) => {
         const st = states.get(sat.noradId);
         if (!st) return;
         const isSel = selectedSat && sat.noradId === selectedSat.noradId;
 
-        // Check front-hemisphere visibility using spherical dot product
         const lonR = (st.lon * Math.PI) / 180;
         const latR = (st.lat * Math.PI) / 180;
         const lon0 = (-rotation[0] * Math.PI) / 180;
@@ -601,60 +600,53 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
           Math.sin(lat0) * Math.sin(latR) +
           Math.cos(lat0) * Math.cos(latR) * Math.cos(lonR - lon0);
 
-        if (cosC < -0.05) return; // Behind Earth
+        if (cosC < -0.05) return;
 
         const pt = projection([st.lon, st.lat]);
-        if (!pt) {
-          // Project on limb if near horizon
-          return;
-        }
+        if (!pt) return;
 
-        // Elevate satellite slightly above Earth's surface radially
         const altScale = 1 + Math.min(0.11, (st.altKm / EARTH_RADIUS_KM) * 0.85);
         const satX = cx + (pt[0] - cx) * altScale;
         const satY = cy + (pt[1] - cy) * altScale;
 
         if (isSel) {
-          // Nadir tether line to Earth surface
           ctx.beginPath();
           ctx.moveTo(pt[0], pt[1]);
           ctx.lineTo(satX, satY);
-          ctx.strokeStyle = 'rgba(145, 199, 255, 0.55)';
+          ctx.strokeStyle = 'rgba(29, 78, 216, 0.55)';
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          // Nadir ground dot
           ctx.beginPath();
           ctx.arc(pt[0], pt[1], 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = '#4A9EFF';
+          ctx.fillStyle = '#2563EB';
           ctx.fill();
 
-          // Elevated spacecraft glow ring
           ctx.beginPath();
           ctx.arc(satX, satY, 10, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(74, 158, 255, 0.22)';
+          ctx.fillStyle = 'rgba(29, 78, 216, 0.16)';
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(satX, satY, 5.5, 0, Math.PI * 2);
-          ctx.strokeStyle = '#91C7FF';
+          ctx.strokeStyle = '#1D4ED8';
           ctx.lineWidth = 1.4;
           ctx.stroke();
         }
 
         ctx.beginPath();
         ctx.arc(satX, satY, isSel ? 3.8 : 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = isSel ? '#FFFFFF' : '#4A9EFF';
+        ctx.fillStyle = isSel ? '#0B1324' : '#2563EB';
         ctx.fill();
 
         ctx.font = `${isSel ? '600' : '500'} 10px "JetBrains Mono", monospace`;
-        ctx.fillStyle = isSel ? '#FFFFFF' : 'rgba(168, 181, 200, 0.85)';
+        ctx.fillStyle = isSel ? '#0B1324' : '#475569';
         const labelX = Math.min(w - 110, satX + 9);
         const labelY = Math.max(14, satY - 7);
         ctx.fillText(sat.name, labelX, labelY);
       });
     } else {
-      // 2D High-Detail Equirectangular Projection
+      // 2D High-Detail Equirectangular Projection (Light Cartographic)
       const projection = d3Geo.geoEquirectangular().fitExtent(
         [
           [8, 8],
@@ -664,48 +656,45 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
       );
       const path = d3Geo.geoPath(projection, ctx);
 
-      // Ocean background
       ctx.beginPath();
       path({ type: 'Sphere' });
-      ctx.fillStyle = '#041227';
+      ctx.fillStyle = '#EAF2FC';
       ctx.fill();
 
       if (worldData) {
         ctx.beginPath();
         path(worldData.graticule);
-        ctx.strokeStyle = 'rgba(120, 170, 230, 0.10)';
+        ctx.strokeStyle = 'rgba(30, 64, 175, 0.09)';
         ctx.lineWidth = 0.7;
         ctx.stroke();
 
         ctx.beginPath();
         path(worldData.land);
-        ctx.fillStyle = '#112B4F';
+        ctx.fillStyle = '#C9DBEE';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(145, 199, 255, 0.42)';
+        ctx.strokeStyle = 'rgba(29, 78, 216, 0.45)';
         ctx.lineWidth = 0.8;
         ctx.stroke();
 
         ctx.beginPath();
         path(worldData.borders);
-        ctx.strokeStyle = 'rgba(145, 199, 255, 0.14)';
+        ctx.strokeStyle = 'rgba(30, 64, 175, 0.16)';
         ctx.lineWidth = 0.5;
         ctx.stroke();
       }
 
-      // Solar Night Terminator
       ctx.beginPath();
       path(nightPolygon);
-      ctx.fillStyle = 'rgba(2, 7, 19, 0.50)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
       ctx.fill();
 
-      // Ground Stations
       GROUND_STATIONS.forEach((st) => {
         const cone = d3Geo.geoCircle().center([st.lon, st.lat]).radius(18)();
         ctx.beginPath();
         path(cone);
-        ctx.fillStyle = 'rgba(74, 158, 255, 0.08)';
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.08)';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(74, 158, 255, 0.35)';
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.42)';
         ctx.lineWidth = 0.9;
         ctx.setLineDash([3, 3]);
         ctx.stroke();
@@ -715,12 +704,11 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
         if (pt) {
           ctx.beginPath();
           ctx.arc(pt[0], pt[1], 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = '#91C7FF';
+          ctx.fillStyle = '#1D4ED8';
           ctx.fill();
         }
       });
 
-      // Satellite Swath & SGP4 Tracks
       satellites.forEach((sat) => {
         const st = states.get(sat.noradId);
         if (!st) return;
@@ -731,16 +719,16 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
           const swath = d3Geo.geoCircle().center([st.lon, st.lat]).radius(swathDeg)();
           ctx.beginPath();
           path(swath);
-          ctx.fillStyle = 'rgba(74, 158, 255, 0.15)';
+          ctx.fillStyle = 'rgba(29, 78, 216, 0.12)';
           ctx.fill();
-          ctx.strokeStyle = 'rgba(145, 199, 255, 0.65)';
+          ctx.strokeStyle = 'rgba(29, 78, 216, 0.65)';
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
           const track = buildOrbitTrack(sat, now);
           ctx.beginPath();
           path({ type: 'LineString', coordinates: track.pastCoords });
-          ctx.strokeStyle = 'rgba(145, 199, 255, 0.42)';
+          ctx.strokeStyle = 'rgba(37, 99, 235, 0.42)';
           ctx.lineWidth = 1.3;
           ctx.setLineDash([4, 4]);
           ctx.stroke();
@@ -748,7 +736,7 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
 
           ctx.beginPath();
           path({ type: 'LineString', coordinates: track.futureCoords });
-          ctx.strokeStyle = '#91C7FF';
+          ctx.strokeStyle = '#1D4ED8';
           ctx.lineWidth = 1.9;
           ctx.stroke();
         }
@@ -758,16 +746,16 @@ function createEarthRenderer(canvas, { defaultMode = '3d', interactive = true } 
           if (isSel) {
             ctx.beginPath();
             ctx.arc(pt[0], pt[1], 9, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(74, 158, 255, 0.22)';
+            ctx.fillStyle = 'rgba(29, 78, 216, 0.16)';
             ctx.fill();
           }
           ctx.beginPath();
           ctx.arc(pt[0], pt[1], isSel ? 4.2 : 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = isSel ? '#FFFFFF' : '#4A9EFF';
+          ctx.fillStyle = isSel ? '#0B1324' : '#2563EB';
           ctx.fill();
 
           ctx.font = `${isSel ? '600' : '500'} 10px "JetBrains Mono", monospace`;
-          ctx.fillStyle = isSel ? '#FFFFFF' : '#A8B5C8';
+          ctx.fillStyle = isSel ? '#0B1324' : '#475569';
           ctx.fillText(sat.name, Math.min(w - 110, pt[0] + 8), Math.max(14, pt[1] - 6));
         }
       });
@@ -941,7 +929,7 @@ export async function initMissionControlPage() {
       const timeStr = fleetData.fetchedAt
         ? new Date(fleetData.fetchedAt).toUTCString()
         : 'Fallback Snapshot';
-      sourceNotice.innerHTML = `Orbital GP/OMM elements sourced from <strong class="text-white">celestrak.org/NORAD/elements/gp.php</strong> and propagated in real time via SGP4. Sync: <span class="text-[#91C7FF]">${timeStr}</span>.`;
+      sourceNotice.innerHTML = `Orbital GP/OMM elements sourced from <strong class="text-[#0B1324]">celestrak.org/NORAD/elements/gp.php</strong> and propagated in real time via SGP4. Sync: <span class="text-[#1D4ED8]">${timeStr}</span>.`;
     }
   }
 
@@ -954,14 +942,14 @@ export async function initMissionControlPage() {
         <button type="button" data-sat-select="${sat.noradId}"
           class="w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
             active
-              ? 'border-[#4A9EFF] bg-[#4A9EFF]/12 shadow-[0_0_24px_rgba(74,158,255,0.18)]'
-              : 'border-telemetry bg-[#08182B]/70 hover:border-[#91C7FF]/40'
+              ? 'border-[#1D4ED8] bg-[#EFF6FF] shadow-sm'
+              : 'border-telemetry bg-white hover:border-[#2563EB]/40'
           }">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-[Space_Grotesk] text-sm font-semibold text-white">${sat.name}</span>
-            <span class="rounded bg-[#4A9EFF]/15 px-2 py-0.5 font-mono text-[10px] text-[#91C7FF]">NORAD ${sat.noradId}</span>
+            <span class="font-[Space_Grotesk] text-sm font-semibold text-[#0B1324]">${sat.name}</span>
+            <span class="rounded bg-[#EFF6FF] px-2 py-0.5 font-mono text-[10px] font-medium text-[#1D4ED8]">NORAD ${sat.noradId}</span>
           </div>
-          <p class="mt-1 text-xs text-[#A8B5C8]">INC ${sat.inclinationDeg.toFixed(2)}° · ${sat.meanMotion.toFixed(2)} rev/d</p>
+          <p class="mt-1 text-xs text-[#475569]">INC ${sat.inclinationDeg.toFixed(2)}° · ${sat.meanMotion.toFixed(2)} rev/d</p>
         </button>`;
       })
       .join('');
@@ -986,15 +974,15 @@ export async function initMissionControlPage() {
       const el = look ? look.elevationDeg : -90;
       const inView = el >= 5;
       return `
-      <div class="flex items-center justify-between rounded-lg border border-telemetry bg-[#061326]/80 px-3.5 py-2.5">
+      <div class="flex items-center justify-between rounded-lg border border-telemetry bg-[#F8FAFC] px-3.5 py-2.5">
         <div>
-          <div class="text-sm font-medium text-white">${st.name}</div>
-          <div class="font-mono text-[11px] text-[#A8B5C8]">${st.band} · El ${el > -89 ? el.toFixed(1) + '°' : '--'}</div>
+          <div class="text-sm font-semibold text-[#0B1324]">${st.name}</div>
+          <div class="font-mono text-[11px] text-[#475569]">${st.band} · El ${el > -89 ? el.toFixed(1) + '°' : '--'}</div>
         </div>
-        <span class="rounded-full border px-2.5 py-0.5 font-mono text-[10px] ${
+        <span class="rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${
           inView
-            ? 'border-[#4A9EFF] bg-[#4A9EFF]/20 text-white'
-            : 'border-[#4A9EFF]/25 bg-[#4A9EFF]/5 text-[#A8B5C8]'
+            ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+            : 'border-slate-200 bg-white text-[#475569]'
         }">${inView ? 'AOS IN VIEW' : 'HORIZON'}</span>
       </div>`;
     }).join('');

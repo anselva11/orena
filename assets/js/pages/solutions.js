@@ -21,8 +21,7 @@ function renderSolutions() {
         <div class="relative h-64 lg:h-auto lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''} overflow-hidden">
           <img src="${item.image}" alt="${item.title}" width="1200" height="675" loading="lazy"
             class="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#08182B] via-[#08182B]/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#08182B]/60"></div>
-          <div class="absolute left-5 top-5 rounded-full border border-[#91C7FF]/30 bg-[#020713]/80 px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-[#91C7FF] backdrop-blur-md">
+          <div class="absolute left-5 top-5 rounded-full border border-white/40 bg-white/92 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#1D4ED8] backdrop-blur-md shadow-xs">
             ${item.category.toUpperCase()}
           </div>
         </div>
@@ -30,22 +29,22 @@ function renderSolutions() {
         <div class="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-1' : ''}">
           <div>
             <div class="flex items-center gap-3">
-              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-telemetry bg-[#061326] text-[#4A9EFF]">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-telemetry bg-[#EFF6FF] text-[#1D4ED8]">
                 <i data-lucide="${item.icon}" class="h-5 w-5"></i>
               </div>
-              <span class="font-mono text-xs text-[#A8B5C8]">SOLUTION 0${idx + 1}</span>
+              <span class="font-mono text-xs text-[#64748B]">SOLUTION 0${idx + 1}</span>
             </div>
 
-            <h2 class="mt-4 text-2xl font-bold text-white sm:text-3xl">${item.title}</h2>
-            <p class="mt-2.5 text-base text-[#91C7FF]">${item.tagline}</p>
-            <p class="mt-3 text-sm leading-relaxed text-[#A8B5C8]">${item.overview}</p>
+            <h2 class="mt-4 text-2xl font-bold text-[#0B1324] sm:text-3xl">${item.title}</h2>
+            <p class="mt-2.5 text-base font-medium text-[#1D4ED8]">${item.tagline}</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#475569]">${item.overview}</p>
 
             <div class="mt-6 grid gap-2 border-t border-telemetry pt-5">
               ${item.capabilities
                 .map(
                   (cap) => `
-                <div class="flex items-start gap-2.5 text-sm text-white/90">
-                  <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                <div class="flex items-start gap-2.5 text-sm text-[#0B1324]">
+                  <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
                   <span>${cap}</span>
                 </div>`
                 )
@@ -56,7 +55,7 @@ function renderSolutions() {
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <button type="button" data-open-solution="${item.id}" class="btn-outline cursor-pointer">
               <span>View Solution Architecture</span>
-              <i data-lucide="maximize-2" class="h-4 w-4 text-[#91C7FF]"></i>
+              <i data-lucide="maximize-2" class="h-4 w-4 text-[#1D4ED8]"></i>
             </button>
             <a href="contact.html?inquiry=${encodeURIComponent(item.title)}" class="btn-primary">
               <span>Request Brief</span>
@@ -102,13 +101,13 @@ function bindModalTriggers() {
 
     document.getElementById('modal-sol-caps').innerHTML = sol.capabilities
       .map(
-        (c) => `<li class="flex items-start gap-2 text-sm text-[#A8B5C8]"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#4A9EFF] shrink-0"></span><span>${c}</span></li>`
+        (c) => `<li class="flex items-start gap-2 text-sm text-[#475569]"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#1D4ED8] shrink-0"></span><span>${c}</span></li>`
       )
       .join('');
 
     document.getElementById('modal-sol-deliv').innerHTML = sol.deliverables
       .map(
-        (d) => `<span class="rounded-full border border-telemetry bg-[#061326] px-3 py-1 font-mono text-xs text-[#91C7FF]">${d}</span>`
+        (d) => `<span class="rounded-full border border-telemetry bg-[#EFF6FF] px-3 py-1 font-mono text-xs font-medium text-[#1D4ED8]">${d}</span>`
       )
       .join('');
 

@@ -35,12 +35,12 @@ function renderEditorialShowcase() {
       return `
         <button type="button" data-select-featured="${idx}" aria-label="Show story 0${idx + 1}: ${entry.title}"
           class="group flex flex-col items-center gap-2 cursor-pointer focus-visible:outline-none">
-          <span class="font-mono text-xs transition-colors ${isAct ? 'font-semibold text-white' : 'text-[#A8B5C8]/50 group-hover:text-white/80'}">
+          <span class="font-mono text-xs transition-colors ${isAct ? 'font-bold text-[#0B1324]' : 'text-[#94A3B8] group-hover:text-[#0B1324]'}">
             0${idx + 1}
           </span>
           ${
             isAct
-              ? '<span class="h-10 w-px bg-gradient-to-b from-[#4A9EFF] via-[#91C7FF] to-transparent transition-all"></span>'
+              ? '<span class="h-10 w-px bg-gradient-to-b from-[#1D4ED8] via-[#3B82F6] to-transparent transition-all"></span>'
               : ''
           }
         </button>
@@ -65,31 +65,30 @@ function renderEditorialShowcase() {
     animate(heroBg, { opacity: [0.4, 1], scale: [1.02, 1] }, { duration: 0.55, ease: [0.22, 1, 0.36, 1] });
   }
 
-  // Right vertical 4-card selector overlay
+  // Right vertical 4-card selector overlay (clean white cards)
   if (cardsHost) {
     cardsHost.innerHTML = INSIGHTS.map((entry, idx) => {
       const isAct = idx === activeFeaturedIdx;
       return `
         <button type="button" data-select-featured="${idx}"
-          class="group relative w-full overflow-hidden rounded-lg border text-left transition-all duration-300 cursor-pointer ${
+          class="group relative w-full overflow-hidden rounded-xl border text-left transition-all duration-300 cursor-pointer bg-white shadow-md ${
             isAct
-              ? 'border-[#4A9EFF]/80 bg-[#08182B]/90 shadow-[0_10px_28px_-8px_rgba(74,158,255,0.45)]'
-              : 'border-white/15 bg-[#061326]/75 hover:border-[#91C7FF]/50'
+              ? 'border-[#1D4ED8] ring-2 ring-[#1D4ED8]/20'
+              : 'border-slate-200/90 hover:border-[#2563EB]/60'
           }">
-          <div class="relative h-[96px] sm:h-[104px] w-full overflow-hidden">
-            <img src="${entry.image}" alt="${entry.imageAlt}" width="600" height="338"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${isAct ? 'opacity-90' : 'opacity-65 group-hover:opacity-85'}" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#020713]/95 via-[#020713]/45 to-[#020713]/15"></div>
-            <div class="absolute inset-x-0 bottom-0 p-3.5">
-              <div class="flex items-center justify-between gap-2 font-mono text-[9px] tracking-[0.16em] ${isAct ? 'text-[#91C7FF]' : 'text-[#A8B5C8]'}">
-                <span>${entry.category}</span>
+          <div class="relative flex h-[92px] items-center gap-3 p-2.5">
+            <img src="${entry.image}" alt="${entry.imageAlt}" width="240" height="160"
+              class="h-full w-20 shrink-0 rounded-lg object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="min-w-0 flex-1 pr-1">
+              <div class="flex items-center justify-between gap-2 font-mono text-[9px] font-semibold tracking-[0.14em] ${isAct ? 'text-[#1D4ED8]' : 'text-[#64748B]'}">
+                <span class="truncate">${entry.category}</span>
                 <span>0${idx + 1}</span>
               </div>
-              <div class="mt-1 line-clamp-2 font-[Space_Grotesk] text-sm font-semibold leading-snug text-white">
+              <div class="mt-1 line-clamp-2 font-[Space_Grotesk] text-xs font-bold leading-snug text-[#0B1324]">
                 ${entry.title}
               </div>
             </div>
-            ${isAct ? '<span class="absolute inset-y-0 left-0 w-[3px] bg-[#4A9EFF]"></span>' : ''}
+            ${isAct ? '<span class="absolute inset-y-0 left-0 w-[3px] bg-[#1D4ED8]"></span>' : ''}
           </div>
         </button>
       `;
@@ -135,22 +134,21 @@ function renderNewsGrid() {
           <a href="article.html?slug=${item.slug}" class="relative h-52 overflow-hidden">
             <img src="${item.image}" alt="${item.imageAlt}" width="1200" height="675" loading="lazy"
               class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#08182B] via-transparent to-transparent"></div>
           </a>
           <div class="flex flex-1 flex-col justify-between p-6">
             <div>
-              <div class="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em] text-[#91C7FF]">
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#1D4ED8]">
                 <span>${item.category}</span>
-                <span class="text-[#A8B5C8]">${item.seriesLabel}</span>
+                <span class="text-[#64748B]">${item.seriesLabel}</span>
               </div>
-              <h3 class="mt-3 text-xl font-bold text-white transition-colors group-hover:text-[#91C7FF]">
+              <h3 class="mt-3 text-xl font-bold text-[#0B1324] transition-colors group-hover:text-[#1D4ED8]">
                 <a href="article.html?slug=${item.slug}">${item.title}</a>
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#A8B5C8]">${item.excerpt}</p>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">${item.excerpt}</p>
             </div>
             <div class="mt-6 flex items-center justify-between border-t border-telemetry pt-4">
-              <span class="font-mono text-xs text-[#A8B5C8]">${item.readTime}</span>
-              <a href="article.html?slug=${item.slug}" class="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-[#91C7FF]">
+              <span class="font-mono text-xs text-[#64748B]">${item.readTime}</span>
+              <a href="article.html?slug=${item.slug}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1324] hover:text-[#1D4ED8]">
                 <span>Read More</span>
                 <i data-lucide="arrow-right" class="h-4 w-4"></i>
               </a>

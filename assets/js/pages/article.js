@@ -26,15 +26,15 @@ function renderArticle() {
     .map(
       (sec) => `
       <section class="space-y-3">
-        <h2 class="text-2xl font-bold text-white">${sec.heading}</h2>
-        <p class="text-base leading-relaxed text-[#A8B5C8]">${sec.body}</p>
+        <h2 class="text-2xl font-bold text-[#0B1324]">${sec.heading}</h2>
+        <p class="text-base leading-relaxed text-[#475569]">${sec.body}</p>
       </section>
     `
     )
     .join('');
 
   const relatedHost = document.getElementById('article-related-host');
-  const related = INSIGHTS.filter((a) => a.slug !== article.slug);
+  const related = INSIGHTS.filter((a) => a.slug !== article.slug).slice(0, 2);
   relatedHost.innerHTML = related
     .map(
       (item) => `
@@ -42,12 +42,11 @@ function renderArticle() {
         <div class="relative h-44 overflow-hidden">
           <img src="${item.image}" alt="${item.imageAlt}" width="1200" height="675" loading="lazy"
             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#08182B] via-transparent to-transparent"></div>
         </div>
         <div class="p-6">
-          <div class="font-mono text-[10px] tracking-[0.16em] text-[#91C7FF]">${item.category}</div>
-          <h3 class="mt-2 text-lg font-bold text-white group-hover:text-[#91C7FF]">${item.title}</h3>
-          <p class="mt-2 text-xs leading-relaxed text-[#A8B5C8]">${item.excerpt}</p>
+          <div class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#1D4ED8]">${item.category}</div>
+          <h3 class="mt-2 text-lg font-bold text-[#0B1324] group-hover:text-[#1D4ED8]">${item.title}</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#475569]">${item.excerpt}</p>
         </div>
       </a>
     `

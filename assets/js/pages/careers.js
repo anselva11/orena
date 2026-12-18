@@ -19,29 +19,29 @@ function renderRoles() {
       <article data-motion-card class="animated-border-card rounded-2xl p-6 sm:p-8">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div>
-            <div class="flex flex-wrap items-center gap-2.5 font-mono text-[11px] tracking-[0.16em] text-[#91C7FF]">
+            <div class="flex flex-wrap items-center gap-2.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-[#1D4ED8]">
               <span>${role.division.toUpperCase()}</span>
-              <span class="text-[#A8B5C8]/40">•</span>
-              <span class="text-[#A8B5C8]">${role.type}</span>
+              <span class="text-[#94A3B8]">•</span>
+              <span class="text-[#64748B]">${role.type}</span>
             </div>
-            <h3 class="mt-2 text-2xl font-bold text-white">${role.title}</h3>
-            <p class="mt-1 flex items-center gap-1.5 text-xs text-[#A8B5C8]">
-              <i data-lucide="map-pin" class="h-3.5 w-3.5 text-[#4A9EFF]"></i>
+            <h3 class="mt-2 text-2xl font-bold text-[#0B1324]">${role.title}</h3>
+            <p class="mt-1 flex items-center gap-1.5 text-xs text-[#475569]">
+              <i data-lucide="map-pin" class="h-3.5 w-3.5 text-[#1D4ED8]"></i>
               <span>${role.location}</span>
             </p>
           </div>
           <button type="button" data-apply-role="${role.id}" class="btn-outline shrink-0 cursor-pointer">
             <span>Apply for Role</span>
-            <i data-lucide="arrow-right" class="h-4 w-4 text-[#91C7FF]"></i>
+            <i data-lucide="arrow-right" class="h-4 w-4 text-[#1D4ED8]"></i>
           </button>
         </div>
-        <p class="mt-4 text-sm leading-relaxed text-[#A8B5C8]">${role.summary}</p>
+        <p class="mt-4 text-sm leading-relaxed text-[#475569]">${role.summary}</p>
         <ul class="mt-5 grid gap-2 border-t border-telemetry pt-4 sm:grid-cols-3">
           ${role.requirements
             .map(
               (req) => `
-            <li class="flex items-start gap-2 text-xs text-white/85">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4A9EFF]"></span>
+            <li class="flex items-start gap-2 text-xs text-[#0B1324]/85">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8]"></span>
               <span>${req}</span>
             </li>`
             )
