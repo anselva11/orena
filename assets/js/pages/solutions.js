@@ -1,5 +1,5 @@
 import { initSiteChrome, initIcons } from '../layout.js';
-import { initMotionSystem, animateModalOpen, animateModalClose } from '../motion-ui.js';
+import { initMotionSystem, animateListEntrance, animateModalOpen, animateModalClose } from '../motion-ui.js';
 import { SOLUTIONS_CATALOGUE } from '../data.js';
 
 let activeCategory = 'All';
@@ -70,6 +70,7 @@ function renderSolutions() {
 
   initIcons();
   bindModalTriggers();
+  animateListEntrance(host, 'article');
 }
 
 function bindFilters() {

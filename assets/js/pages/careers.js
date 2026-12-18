@@ -1,5 +1,5 @@
 import { initSiteChrome, initIcons } from '../layout.js';
-import { initMotionSystem, animateModalOpen, animateModalClose } from '../motion-ui.js';
+import { initMotionSystem, animateListEntrance, animateModalOpen, animateModalClose } from '../motion-ui.js';
 import { CAREERS_ROLES } from '../data.js';
 
 let activeDivision = 'All';
@@ -54,6 +54,7 @@ function renderRoles() {
 
   initIcons();
   bindRoleModal();
+  animateListEntrance(host, 'article');
 }
 
 function bindFilters() {

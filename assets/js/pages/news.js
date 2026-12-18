@@ -1,5 +1,5 @@
 import { initSiteChrome, initIcons } from '../layout.js';
-import { initMotionSystem, animate, prefersReducedMotion } from '../motion-ui.js';
+import { initMotionSystem, animate, animateListEntrance, prefersReducedMotion } from '../motion-ui.js';
 import { INSIGHTS } from '../data.js';
 
 let activeFeaturedIdx = 0;
@@ -161,6 +161,7 @@ function renderNewsGrid() {
   }
 
   initIcons();
+  animateListEntrance(gridHost, 'article');
 }
 
 function bindControls() {
