@@ -3,15 +3,15 @@
 @source "../../assets/js/**/*.js";
 
 @theme {
-  --color-space-950: #020713;
-  --color-space-900: #061326;
-  --color-space-850: #08182B;
-  --color-accent-primary: #4A9EFF;
-  --color-accent-secondary: #91C7FF;
+  --color-space-950: #000000;
+  --color-space-900: #0A0A0A;
+  --color-space-850: #111111;
+  --color-accent-primary: #FFFFFF;
+  --color-accent-secondary: #A1A1AA;
   --color-text-primary: #FFFFFF;
-  --color-text-secondary: #CBD5E1;
+  --color-text-secondary: #B5B5B5;
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -19,18 +19,16 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --bg-primary: #020713;
-    --bg-secondary: #061326;
-    --bg-card: #FFFFFF;
-    --accent-primary: #4A9EFF;
-    --accent-secondary: #91C7FF;
+    --bg-primary: #000000;
+    --bg-secondary: #0A0A0A;
+    --bg-card: #0E0E0E;
     --text-primary: #FFFFFF;
-    --text-secondary: #CBD5E1;
-    --border-subtle: rgba(145, 199, 255, 0.20);
+    --text-secondary: #B5B5B5;
+    --border-subtle: rgba(255, 255, 255, 0.20);
   }
 
   html {
-    background-color: #020713;
+    background-color: #000000;
     color: #FFFFFF;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -47,7 +45,7 @@
   }
 
   body {
-    background-color: #020713;
+    background-color: #000000;
     color: #FFFFFF;
     overflow-x: clip;
     max-width: 100%;
@@ -56,256 +54,243 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
-    background-color: rgba(74, 158, 255, 0.32);
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: #000000;
   }
 
   :focus-visible {
-    outline: 2px solid #4A9EFF;
-    outline-offset: 2px;
+    outline: 1.5px solid #FFFFFF;
+    outline-offset: 3px;
   }
 }
 
-/* Aerospace Space-Theme Surfaces & Borders */
+/* SpaceX Architectural Hairlines & Surfaces */
 .border-telemetry {
-  border-color: rgba(145, 199, 255, 0.20);
-}
-
-.border-card-light {
-  border-color: rgba(15, 23, 42, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .glass-panel {
-  background: rgba(6, 19, 38, 0.90);
+  background: rgba(8, 8, 8, 0.96);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(145, 199, 255, 0.22);
-  box-shadow: 0 24px 55px -16px rgba(2, 7, 19, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .glass-nav-scrolled {
-  background: rgba(2, 7, 19, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(145, 199, 255, 0.16);
-  box-shadow: 0 12px 36px -14px rgba(2, 7, 19, 0.8);
+  background: rgba(0, 0, 0, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.orbital-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(74, 158, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(74, 158, 255, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.radial-atmosphere {
-  background: radial-gradient(ellipse 75% 55% at 50% 100%, rgba(74, 158, 255, 0.22), rgba(2, 7, 19, 0) 70%);
-}
-
-/* Clean Crisp White Cards floating cleanly over Deep Space backgrounds */
-.animated-border-card {
+/* SpaceX Rectangular Wipe Buttons */
+.spx-btn {
   position: relative;
-  background: rgba(255, 255, 255, 0.97);
-  color: #0B1324;
-  border: 1px solid rgba(145, 199, 255, 0.35);
-  box-shadow: 0 22px 54px -22px rgba(2, 7, 19, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: border-color 0.3s ease, box-shadow 0.35s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 164px;
+  padding: 0.95rem 2.1rem;
+  border: 1.5px solid #FFFFFF;
+  background-color: transparent;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
+  cursor: pointer;
 }
 
-.animated-border-card::after {
+.spx-btn::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(37, 99, 235, 0.075),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-  z-index: 1;
+  background-color: #FFFFFF;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
 }
 
-.animated-border-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(125deg, rgba(74, 158, 255, 0.0) 20%, rgba(74, 158, 255, 0.85) 50%, rgba(145, 199, 255, 0.0) 80%);
-  background-size: 220% 220%;
-  background-position: 0% 0%;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.35s ease, background-position 0.8s ease;
-  pointer-events: none;
-  z-index: 2;
+.spx-btn:hover {
+  color: #000000;
 }
 
-.animated-border-card:hover {
-  border-color: rgba(145, 199, 255, 0.75);
-  box-shadow: 0 28px 65px -20px rgba(74, 158, 255, 0.36), 0 12px 30px -10px rgba(2, 7, 19, 0.85);
+.spx-btn:hover::before {
+  transform: scaleY(1);
 }
 
-.animated-border-card:hover::after {
-  opacity: 1;
-}
-
-.animated-border-card:hover::before {
-  opacity: 1;
-  background-position: 100% 100%;
-}
-
-/* Primary & Secondary Aerospace Buttons */
-.btn-primary {
+.spx-btn-solid {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
-  padding: 0.875rem 1.75rem;
-  border-radius: 9999px;
-  background-color: #2563EB;
-  color: #FFFFFF;
+  gap: 0.75rem;
+  min-width: 164px;
+  padding: 0.95rem 2.1rem;
+  border: 1.5px solid #FFFFFF;
+  background-color: #FFFFFF;
+  color: #000000;
   font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.875rem;
-  letter-spacing: 0.02em;
-  box-shadow: 0 10px 28px -8px rgba(37, 99, 235, 0.55);
-  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+}
+
+.spx-btn-solid:hover {
+  background-color: transparent;
+  color: #FFFFFF;
+}
+
+/* Keep .btn-primary / .btn-outline mapped to SpaceX sharp rectangular buttons */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.9rem 2rem;
+  border: 1.5px solid #FFFFFF;
+  background-color: #FFFFFF;
+  color: #000000;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  cursor: pointer;
 }
 
 .btn-primary:hover {
-  background-color: #4A9EFF;
-  color: #020713;
-  box-shadow: 0 0 34px rgba(74, 158, 255, 0.55);
+  background-color: transparent;
+  color: #FFFFFF;
 }
 
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  padding: 0.875rem 1.75rem;
-  border-radius: 9999px;
-  background-color: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  color: #0B1324;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.875rem;
-  letter-spacing: 0.02em;
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-}
-
-.btn-outline:hover {
-  border-color: #4A9EFF;
-  background-color: #EFF6FF;
-  color: #1D4ED8;
-  box-shadow: 0 0 24px rgba(74, 158, 255, 0.28);
-}
-
+.btn-outline,
+.btn-hero-outline,
 .btn-hero-primary {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
-  padding: 0.875rem 1.75rem;
-  border-radius: 9999px;
-  background-color: #FFFFFF;
-  color: #020713;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.875rem;
-  letter-spacing: 0.02em;
-  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-}
-
-.btn-hero-primary:hover {
-  background-color: #91C7FF;
-  color: #020713;
-  box-shadow: 0 0 32px rgba(74, 158, 255, 0.45);
-}
-
-.btn-hero-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  padding: 0.875rem 1.75rem;
-  border-radius: 9999px;
-  background-color: rgba(8, 24, 43, 0.55);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(145, 199, 255, 0.35);
+  gap: 0.75rem;
+  padding: 0.9rem 2rem;
+  border: 1.5px solid #FFFFFF;
+  background-color: transparent;
   color: #FFFFFF;
   font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.875rem;
-  letter-spacing: 0.02em;
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-}
-
-.btn-hero-outline:hover {
-  border-color: #4A9EFF;
-  background-color: rgba(74, 158, 255, 0.16);
-  box-shadow: 0 0 28px rgba(74, 158, 255, 0.28);
-}
-
-/* Telemetry & Eyebrow Labels */
-.eyebrow-tag {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  max-width: 100%;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #91C7FF;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
 }
 
-@media (min-width: 640px) {
-  .eyebrow-tag {
-    gap: 0.625rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-  }
-}
-
-.eyebrow-tag::before {
+.btn-outline::before,
+.btn-hero-outline::before,
+.btn-hero-primary::before {
   content: "";
-  width: 24px;
-  height: 1px;
-  background: linear-gradient(90deg, #4A9EFF, rgba(145, 199, 255, 0.2));
+  position: absolute;
+  inset: 0;
+  background-color: #FFFFFF;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
 }
 
-.eyebrow-tag-card {
-  color: #1D4ED8;
+.btn-outline:hover,
+.btn-hero-outline:hover,
+.btn-hero-primary:hover {
+  color: #000000;
 }
 
-.eyebrow-tag-card::before {
-  background: linear-gradient(90deg, #2563EB, rgba(37, 99, 235, 0.2));
+.btn-outline:hover::before,
+.btn-hero-outline:hover::before,
+.btn-hero-primary:hover::before {
+  transform: scaleY(1);
 }
 
-/* Slow orbital SVG dash drift */
-@keyframes orbit-dash-drift {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -140; }
+/* SpaceX Sharp Monochrome Panels */
+.spx-panel,
+.animated-border-card {
+  position: relative;
+  background: #080808;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
-.orbit-dash-anim {
-  animation: orbit-dash-drift 28s linear infinite;
+.spx-panel:hover,
+.animated-border-card:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: #0C0C0C;
 }
 
-/* Hero Orbital Pulse & Scroll Indicator */
+/* SpaceX Eyebrow Label */
+.eyebrow-tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B5B5B5;
+}
+
+/* Studio Floor Radial Spotlight (Matches uploaded Starship Overview screenshot) */
+.spx-studio-spotlight {
+  background:
+    radial-gradient(ellipse 42% 28% at 68% 86%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 45%, rgba(0, 0, 0, 0) 75%),
+    radial-gradient(circle at 68% 48%, rgba(255, 255, 255, 0.055), rgba(0, 0, 0, 0) 58%),
+    #000000;
+}
+
+/* SpaceX Spec Table Rows */
+.spx-spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.spx-spec-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #D4D4D8;
+}
+
+.spx-spec-value {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  text-align: right;
+}
+
+/* Scroll Indicator & Subtle Motion */
 @keyframes scroll-line {
   0% { transform: translateY(-100%); opacity: 0; }
   40% { opacity: 1; }
@@ -328,11 +313,11 @@
 @media (prefers-reduced-motion: reduce) {
   .scroll-pulse-line,
   .beacon-ring,
-  .orbit-dash-anim {
+  .spx-btn::before,
+  .btn-outline::before,
+  .btn-hero-outline::before,
+  .btn-hero-primary::before {
     animation: none;
-  }
-  .animated-border-card,
-  .animated-border-card::before {
     transition: none;
   }
 }
@@ -344,10 +329,9 @@
   left: 1rem;
   z-index: 100;
   padding: 0.625rem 1.25rem;
-  background: #4A9EFF;
-  color: #020713;
-  font-weight: 600;
-  border-radius: 0.375rem;
+  background: #FFFFFF;
+  color: #000000;
+  font-weight: 700;
   transition: top 0.2s ease;
 }
 
@@ -355,10 +339,9 @@
   top: 1rem;
 }
 
-/* Filter active states on space background */
+/* Rectangular Filter Pills */
 .filter-pill.is-active {
-  background-color: #2563EB;
-  border-color: #4A9EFF;
-  color: #FFFFFF;
-  box-shadow: 0 0 18px rgba(74, 158, 255, 0.35);
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #000000;
 }

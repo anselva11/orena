@@ -616,3 +616,181 @@ export const CAREERS_ROLES = [
     ],
   },
 ];
+
+// SpaceX-style Overview Carousels for Rockets, Satellites, and Engines
+export const ROCKETS_SLIDES = [
+  {
+    id: 'starship',
+    title: 'ORENA STARSHIP OVERVIEW',
+    description:
+      'ORENA Starship spacecraft and Heavy Booster — collectively referred to as ORENA Starship — represent a fully reusable orbital transportation system engineered to carry satellites, cargo, and scientific payloads to Earth orbit and deep-space trajectories.',
+    image: 'assets/images/rocket-02.webp',
+    imageAlt: 'ORENA Starship full-stack metallic launch vehicle',
+    portrait: true,
+    specs: [
+      { label: 'HEIGHT', value: '124 m / 407 ft' },
+      { label: 'DIAMETER', value: '9 m / 29.5 ft' },
+      { label: 'PAYLOAD CAPACITY', value: '100+ t (Reusable)' },
+    ],
+  },
+  {
+    id: 'orion-heavy',
+    title: 'ORENA-1 LAUNCHER OVERVIEW',
+    description:
+      'A streamlined two-stage reusable orbital launch vehicle optimized for rapid constellation deployment, dedicated Earth observation missions, and autonomous booster recovery on orbital landing pads.',
+    image: 'assets/images/rocket-01.webp',
+    imageAlt: 'ORENA-1 stainless reusable orbital rocket on pad',
+    portrait: true,
+    specs: [
+      { label: 'HEIGHT', value: '70 m / 229.6 ft' },
+      { label: 'DIAMETER', value: '3.7 m / 12 ft' },
+      { label: 'PAYLOAD TO LEO', value: '22,800 kg / 50,265 lb' },
+    ],
+  },
+  {
+    id: 'heavy-booster',
+    title: 'HEAVY BOOSTER STAGE',
+    description:
+      'The first-stage stainless-steel booster houses sub-cooled liquid methane and liquid oxygen tanks, hypersonic grid fins, and a clustered methalox engine skirt designed for rapid pad return and reuse.',
+    image: 'assets/images/rocket-02.webp',
+    imageAlt: 'ORENA Heavy Booster lower stage',
+    portrait: true,
+    specs: [
+      { label: 'BOOSTER HEIGHT', value: '72 m / 236 ft' },
+      { label: 'PROPELLANT', value: 'Sub-Cooled CH4 / LOX' },
+      { label: 'RECOVERY ARCHITECTURE', value: 'Autonomous Tower Catch' },
+    ],
+  },
+  {
+    id: 'payload-fairing',
+    title: 'UPPER STAGE & PAYLOAD BAY',
+    description:
+      'Featuring one of the largest usable payload volumes in the aerospace sector, enabling multi-manifest satellite dispensers, large-aperture optical observatories, and orbital transfer hardware.',
+    image: 'assets/images/rocket-01.webp',
+    imageAlt: 'ORENA upper stage and payload fairing',
+    portrait: true,
+    specs: [
+      { label: 'PAYLOAD VOLUME', value: '1,000+ m³' },
+      { label: 'FAIRING DIAMETER', value: '8.0 m Usable Envelope' },
+      { label: 'ORBITAL RESTARTS', value: 'Multi-Burn Precision Injection' },
+    ],
+  },
+];
+
+export const SATELLITES_SLIDES = [
+  {
+    id: 'comms-01',
+    title: 'ORENA COMMS-01 OVERVIEW',
+    description:
+      'High-capacity communications spacecraft engineered with dual deployable parabolic mesh reflectors, high-efficiency photovoltaic wings, and optical cross-link terminals for resilient global broadband and telemetry relay.',
+    image: 'assets/images/satelit-03.webp',
+    imageAlt: 'ORENA COMMS-01 dual-dish communications satellite',
+    portrait: false,
+    specs: [
+      { label: 'SPACECRAFT MASS', value: '1,450 kg / 3,196 lb' },
+      { label: 'SOLAR ARRAY OUTPUT', value: '18.5 kW BOL' },
+      { label: 'PAYLOAD LINKS', value: 'Ka-Band + Optical ISL' },
+    ],
+  },
+  {
+    id: 'nav-08',
+    title: 'ORENA NAV-08 OVERVIEW',
+    description:
+      'Precision positioning, navigation, and timing (PNT) spacecraft featuring multi-element helical antenna arrays, autonomous star-tracker attitude control, and radiation-hardened avionics for MEO and LEO constellations.',
+    image: 'assets/images/satelit-01.webp',
+    imageAlt: 'ORENA NAV-08 navigation satellite with helical antenna array',
+    portrait: false,
+    specs: [
+      { label: 'ARRAY SPAN', value: '14.2 m / 46.6 ft' },
+      { label: 'NAVIGATION BANDS', value: 'L1 / L2 / L5 Multi-Freq' },
+      { label: 'TARGET REGIME', value: 'MEO / LEO Precision PNT' },
+    ],
+  },
+  {
+    id: 'observer-02',
+    title: 'ORENA OBSERVER-EO OVERVIEW',
+    description:
+      'Orbital Earth observation platform integrating an electro-optical telescope assembly, high-gain X-band downlink dish, and onboard edge compute for continuous coastal, maritime, and environmental monitoring.',
+    image: 'assets/images/satelit-02.webp',
+    imageAlt: 'ORENA orbital observatory satellite flying above Earth',
+    portrait: false,
+    specs: [
+      { label: 'OPTICAL APERTURE', value: '1.1 m Multispectral' },
+      { label: 'ORBITAL ALTITUDE', value: '540 km Sun-Synchronous' },
+      { label: 'DOWNLINK RATE', value: 'Up to 1.6 Gbps X/Ka' },
+    ],
+  },
+  {
+    id: 'cubesat-bus',
+    title: 'MODULAR CUBESAT PLATFORM',
+    description:
+      'Standardized 3U, 6U, and 12U small-satellite bus built for rapid mission integration, agile 3-axis pointing, and rideshare compatibility across ORENA launch manifests.',
+    image: 'assets/images/division-satellite.webp',
+    imageAlt: 'ORENA modular CubeSat platform in cleanroom rig',
+    portrait: false,
+    specs: [
+      { label: 'FORM FACTORS', value: '3U / 6U / 12U Modular' },
+      { label: 'POINTING STABILITY', value: '< 0.01° 3-Axis ADCS' },
+      { label: 'DESIGN LIFETIME', value: '5+ Years LEO Operational' },
+    ],
+  },
+];
+
+export const ENGINES_SLIDES = [
+  {
+    id: 'orena-e1',
+    title: 'ORENA E-1 ENGINE OVERVIEW',
+    description:
+      'ORENA E-1 is a reusable, full-flow staged-combustion liquid rocket engine powered by sub-cooled liquid methane and liquid oxygen—engineered for high chamber pressure, deep throttling, and multi-flight reliability.',
+    image: 'assets/images/engine-01.webp',
+    imageAlt: 'ORENA E-1 stainless steel staged-combustion rocket engine',
+    portrait: true,
+    specs: [
+      { label: 'PROPELLANT', value: 'Sub-Cooled CH4 / LOX' },
+      { label: 'CYCLE ARCHITECTURE', value: 'Full-Flow Staged Combustion' },
+      { label: 'SEA LEVEL THRUST', value: '2,260 kN / 508,000 lbf' },
+    ],
+  },
+  {
+    id: 'turbopump',
+    title: 'DUAL-PREBURNER TURBOMACHINERY',
+    description:
+      'Dual fuel-rich and oxidizer-rich preburners drive independent turbopumps, ensuring every drop of propellant passes through the main combustion chamber for peak specific impulse and thermal longevity.',
+    image: 'assets/images/engine-01.webp',
+    imageAlt: 'ORENA E-1 turbomachinery and manifold assembly',
+    portrait: true,
+    specs: [
+      { label: 'CHAMBER PRESSURE', value: '300+ bar' },
+      { label: 'THROTTLE RANGE', value: '20% – 100% Continuous' },
+      { label: 'IGNITION SYSTEM', value: 'Torch-Spark Multi-Restart' },
+    ],
+  },
+  {
+    id: 'vacuum-variant',
+    title: 'VACUUM NOZZLE CONFIGURATION',
+    description:
+      'Engineered with a regeneratively cooled high-expansion bell nozzle tailored for upper-stage orbital insertion burns, lunar transfer maneuvers, and deep-space propulsion.',
+    image: 'assets/images/engine-01.webp',
+    imageAlt: 'ORENA E-1 regeneratively cooled engine bell',
+    portrait: true,
+    specs: [
+      { label: 'VACUUM ISP', value: '380 s' },
+      { label: 'GIMBAL AUTHORITY', value: '±15° Electromechanical' },
+      { label: 'REUSABILITY TARGET', value: 'Rapid Flight Turnaround' },
+    ],
+  },
+  {
+    id: 'thruster-rcs',
+    title: 'ORBITAL RCS & LANDING CONTROL',
+    description:
+      'Precision attitude thrusters and propellant-coupled maneuvering assemblies provide crisp roll, pitch, and yaw authority from upper-stage deployment through vertical booster landing.',
+    image: 'assets/images/rocket-01.webp',
+    imageAlt: 'ORENA launch vehicle thrust cluster',
+    portrait: true,
+    specs: [
+      { label: 'VALVE RESPONSE', value: '< 15 ms Actuation' },
+      { label: 'CONTROL AXES', value: '3-Axis Full Authority' },
+      { label: 'INTEGRATION', value: 'Common Vehicle Bus' },
+    ],
+  },
+];

@@ -8,44 +8,34 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/orena-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body class="bg-[#020713] text-white antialiased">
+<body class="bg-black text-white antialiased">
   <div id="site-navbar"></div>
 
   <main id="main-content">
-    <!-- Divisions Hero -->
-    <section class="relative overflow-hidden bg-transparent pt-36 pb-20 sm:pt-44 sm:pb-24">
+    <section class="relative flex min-h-[70vh] items-end overflow-hidden bg-transparent pt-36 pb-20 sm:items-center">
       <img src="assets/images/insight-comms.webp" alt="" width="1200" height="675"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-52" aria-hidden="true" />
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#020713]/92 via-[#020713]/62 to-[#020713]/25" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020713] via-transparent to-[#020713]/55" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute inset-0 orbital-grid-bg opacity-35" aria-hidden="true"></div>
-      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div data-hero-stagger class="eyebrow-tag">OUR DIVISIONS</div>
-        <h1 data-hero-stagger class="mt-5 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-6xl">
-          Specialized Divisions Across Data &amp; Spacecraft Systems.
-        </h1>
-        <p data-hero-stagger class="mt-6 max-w-2xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
-          Each division delivers dedicated technical excellence—operating seamlessly together from orbital payload engineering through planetary intelligence delivery.
-        </p>
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55" aria-hidden="true" />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black via-black/65 to-transparent" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60" aria-hidden="true"></div>
 
-        <!-- Quick Pillar Jump Navigation -->
-        <div data-hero-stagger class="mt-9 flex flex-wrap gap-3">
-          <a href="#space-data-intelligence" class="btn-hero-outline">
-            <span>01 · Space Data &amp; Intelligence</span>
-            <i data-lucide="arrow-down" class="h-4 w-4 text-[#91C7FF]"></i>
-          </a>
-          <a href="#satellite-technology" class="btn-hero-outline">
-            <span>02 · Satellite Technology</span>
-            <i data-lucide="arrow-down" class="h-4 w-4 text-[#91C7FF]"></i>
-          </a>
+      <div class="relative z-10 mx-auto w-full max-w-[1380px] px-6 sm:px-10 lg:px-14">
+        <div data-hero-stagger class="eyebrow-tag">OUR DIVISIONS</div>
+        <h1 data-hero-stagger class="mt-4 max-w-4xl text-5xl font-bold tracking-tight text-white sm:text-7xl">
+          DATA INTELLIGENCE &amp; SPACECRAFT SYSTEMS
+        </h1>
+        <p data-hero-stagger class="mt-5 max-w-2xl text-sm leading-relaxed text-[#D4D4D8] sm:text-base">
+          Two specialized operational divisions uniting orbital sensing analytics with flight-ready satellite engineering and ground infrastructure.
+        </p>
+        <div data-hero-stagger class="mt-8 flex flex-wrap gap-4">
+          <a href="#space-data-intelligence" class="spx-btn">01 · SPACE DATA</a>
+          <a href="#satellite-technology" class="spx-btn">02 · SATELLITE TECH</a>
         </div>
       </div>
     </section>
 
-    <!-- Dynamically Rendered Divisions & Services -->
     <div id="divisions-detail-host"></div>
   </main>
 

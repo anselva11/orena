@@ -18,7 +18,7 @@ function initScrollProgressBar() {
   bar.id = 'orena-scroll-progress';
   bar.setAttribute('aria-hidden', 'true');
   bar.className =
-    'pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#2563EB] via-[#4A9EFF] to-[#91C7FF] shadow-[0_0_12px_rgba(37,99,235,0.55)]';
+    'pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-white shadow-[0_0_10px_rgba(255,255,255,0.45)]';
   bar.style.transform = 'scaleX(0)';
   document.body.appendChild(bar);
 
@@ -95,40 +95,21 @@ export function initMotionSystem() {
 
   initScrollProgressBar();
 
-  // Page entrance fade + subtle upward settle
-  const main = document.querySelector('main');
-  if (main && !reduced) {
-    animate(
-      main,
-      { opacity: [0.01, 1] },
-      { duration: 0.5, ease: EASE_AEROSPACE }
-    );
-  }
-
-  // Hero staggered entrance (`[data-hero-stagger]`) with crisp de-blur
+  // Subtle upward settle on hero elements without hiding initial first paint
   const heroItems = document.querySelectorAll('[data-hero-stagger]');
-  if (heroItems.length > 0) {
-    if (reduced) {
-      heroItems.forEach((el) => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-        el.style.filter = 'none';
-      });
-    } else {
-      animate(
-        heroItems,
-        {
-          opacity: [0, 1],
-          y: [28, 0],
-          filter: ['blur(6px)', 'blur(0px)'],
-        },
-        {
-          duration: 0.85,
-          delay: stagger(0.095, { startDelay: 0.1 }),
-          ease: EASE_AEROSPACE,
-        }
-      );
-    }
+  if (heroItems.length > 0 && !reduced) {
+    animate(
+      heroItems,
+      {
+        opacity: [0.85, 1],
+        y: [12, 0],
+      },
+      {
+        duration: 0.48,
+        delay: stagger(0.05),
+        ease: EASE_AEROSPACE,
+      }
+    );
   }
 
   // Scroll-triggered single elements (`[data-reveal]`)
@@ -154,9 +135,7 @@ export function initMotionSystem() {
           el,
           {
             opacity: [0, 1],
-            y: [24, 0],
-            scale: [0.985, 1],
-            filter: ['blur(4px)', 'blur(0px)'],
+            y: [20, 0],
           },
           { duration: 0.72, delay, ease: EASE_AEROSPACE }
         );

@@ -17,34 +17,28 @@ function renderSolutions() {
     .map(
       (item, idx) => `
       <article id="${item.id}" data-motion-card
-        class="animated-border-card grid overflow-hidden rounded-2xl scroll-mt-24 lg:grid-cols-12">
+        class="spx-panel grid overflow-hidden scroll-mt-24 lg:grid-cols-12">
         <div class="relative h-64 lg:h-auto lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''} overflow-hidden">
           <img src="${item.image}" alt="${item.title}" width="1200" height="675" loading="lazy"
-            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
-          <div class="absolute left-5 top-5 rounded-full border border-white/40 bg-white/92 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#1D4ED8] backdrop-blur-md shadow-xs">
+            class="h-full w-full object-cover opacity-85 transition-transform duration-700 hover:scale-105" />
+          <div class="absolute left-5 top-5 border border-white/25 bg-black/80 px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-white backdrop-blur-md">
             ${item.category.toUpperCase()}
           </div>
         </div>
 
         <div class="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-1' : ''}">
           <div>
-            <div class="flex items-center gap-3">
-              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-telemetry bg-[#EFF6FF] text-[#1D4ED8]">
-                <i data-lucide="${item.icon}" class="h-5 w-5"></i>
-              </div>
-              <span class="font-mono text-xs text-[#64748B]">SOLUTION 0${idx + 1}</span>
-            </div>
+            <div class="font-mono text-xs text-[#71717A]">SOLUTION 0${idx + 1}</div>
+            <h2 class="mt-2 text-2xl font-bold text-white sm:text-4xl">${item.title}</h2>
+            <p class="mt-2.5 text-sm font-medium text-[#E4E4E7]">${item.tagline}</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#9CA3AF]">${item.overview}</p>
 
-            <h2 class="mt-4 text-2xl font-bold text-[#0B1324] sm:text-3xl">${item.title}</h2>
-            <p class="mt-2.5 text-base font-medium text-[#1D4ED8]">${item.tagline}</p>
-            <p class="mt-3 text-sm leading-relaxed text-[#475569]">${item.overview}</p>
-
-            <div class="mt-6 grid gap-2 border-t border-card-light pt-5">
+            <div class="mt-6 border-t border-white/15 pt-4">
               ${item.capabilities
                 .map(
                   (cap) => `
-                <div class="flex items-start gap-2.5 text-sm text-[#0B1324]">
-                  <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
+                <div class="flex items-start gap-2.5 border-b border-white/10 py-2 text-xs text-[#D4D4D8]">
+                  <span class="font-mono text-white">→</span>
                   <span>${cap}</span>
                 </div>`
                 )
@@ -52,14 +46,12 @@ function renderSolutions() {
             </div>
           </div>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <button type="button" data-open-solution="${item.id}" class="btn-outline cursor-pointer">
-              <span>View Solution Architecture</span>
-              <i data-lucide="maximize-2" class="h-4 w-4 text-[#1D4ED8]"></i>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <button type="button" data-open-solution="${item.id}" class="spx-btn">
+              ARCHITECTURE
             </button>
-            <a href="contact.html?inquiry=${encodeURIComponent(item.title)}" class="btn-primary">
-              <span>Request Brief</span>
-              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            <a href="contact.html?inquiry=${encodeURIComponent(item.title)}" class="text-xs font-bold tracking-[0.14em] text-white hover:opacity-70">
+              REQUEST BRIEF →
             </a>
           </div>
         </div>
@@ -102,13 +94,13 @@ function bindModalTriggers() {
 
     document.getElementById('modal-sol-caps').innerHTML = sol.capabilities
       .map(
-        (c) => `<li class="flex items-start gap-2 text-sm text-[#475569]"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#1D4ED8] shrink-0"></span><span>${c}</span></li>`
+        (c) => `<li class="flex items-start gap-2 text-sm text-[#D4D4D8]"><span class="text-white">—</span><span>${c}</span></li>`
       )
       .join('');
 
     document.getElementById('modal-sol-deliv').innerHTML = sol.deliverables
       .map(
-        (d) => `<span class="rounded-full border border-telemetry bg-[#EFF6FF] px-3 py-1 font-mono text-xs font-medium text-[#1D4ED8]">${d}</span>`
+        (d) => `<span class="border border-white/25 bg-black px-3 py-1 font-mono text-xs text-white">${d}</span>`
       )
       .join('');
 

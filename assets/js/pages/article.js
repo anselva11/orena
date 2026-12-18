@@ -26,8 +26,8 @@ function renderArticle() {
     .map(
       (sec) => `
       <section class="space-y-3">
-        <h2 class="text-2xl font-bold text-[#0B1324]">${sec.heading}</h2>
-        <p class="text-base leading-relaxed text-[#475569]">${sec.body}</p>
+        <h2 class="text-2xl font-bold text-white">${sec.heading}</h2>
+        <p class="text-base leading-relaxed text-[#D4D4D8]">${sec.body}</p>
       </section>
     `
     )
@@ -38,15 +38,15 @@ function renderArticle() {
   relatedHost.innerHTML = related
     .map(
       (item) => `
-      <a href="article.html?slug=${item.slug}" data-motion-card class="animated-border-card group flex flex-col overflow-hidden rounded-2xl">
+      <a href="article.html?slug=${item.slug}" data-motion-card class="spx-panel group flex flex-col overflow-hidden">
         <div class="relative h-44 overflow-hidden">
           <img src="${item.image}" alt="${item.imageAlt}" width="1200" height="675" loading="lazy"
             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         </div>
         <div class="p-6">
-          <div class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#1D4ED8]">${item.category}</div>
-          <h3 class="mt-2 text-lg font-bold text-[#0B1324] group-hover:text-[#1D4ED8]">${item.title}</h3>
-          <p class="mt-2 text-xs leading-relaxed text-[#475569]">${item.excerpt}</p>
+          <div class="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#B5B5B5]">${item.category}</div>
+          <h3 class="mt-2 text-xl font-bold text-white">${item.title}</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#B5B5B5]">${item.excerpt}</p>
         </div>
       </a>
     `

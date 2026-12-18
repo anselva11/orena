@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rockets — ORENA SPACE SYSTEMS</title>
+  <meta name="description" content="ORENA Starship and reusable orbital launch vehicles engineered for rapid satellite deployment and deep-space missions." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/orena-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-black text-white antialiased">
+  <div id="site-navbar"></div>
+
+  <main id="main-content">
+    <!-- Full-Bleed SpaceX Vehicle Hero -->
+    <section class="relative flex min-h-screen items-end overflow-hidden bg-black pt-24 pb-20 lg:items-center">
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center sm:justify-end sm:pr-[8%]">
+        <img src="assets/images/rocket-01.webp" alt="ORENA Reusable Launch Vehicle" width="787" height="1400"
+          class="h-[88vh] w-auto object-contain opacity-85" />
+      </div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black via-black/65 to-transparent" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent" aria-hidden="true"></div>
+
+      <div class="relative z-10 mx-auto w-full max-w-[1380px] px-6 sm:px-10 lg:px-14">
+        <div class="max-w-xl">
+          <div data-hero-stagger class="eyebrow-tag">LAUNCH VEHICLES</div>
+          <h1 data-hero-stagger class="mt-3 text-5xl font-bold tracking-tight text-white sm:text-7xl">
+            ORENA STARSHIP
+          </h1>
+          <p data-hero-stagger class="mt-4 text-sm leading-relaxed text-[#D4D4D8] sm:text-base">
+            Fully reusable stainless-steel launch systems designed to transport satellites, multi-manifest constellations, and deep-space cargo to Earth orbit and beyond.
+          </p>
+          <div data-hero-stagger class="mt-8 flex flex-wrap gap-4">
+            <a href="#rockets-carousel" class="spx-btn">VEHICLE OVERVIEW</a>
+            <a href="engines.html" class="spx-btn">PROPULSION</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#rockets-carousel" class="absolute bottom-7 left-1/2 z-20 -translate-x-1/2 text-[10px] font-semibold tracking-[0.26em] text-white/60 hover:text-white">
+        SCROLL TO EXPLORE
+      </a>
+    </section>
+
+    <!-- Exact SpaceX Vehicle Overview Carousel (Matches Uploaded Reference) -->
+    <div id="rockets-carousel"></div>
+
+    <!-- Mission Architecture Pillars -->
+    <section class="border-t border-white/15 bg-black py-24">
+      <div class="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+        <div data-reveal class="max-w-2xl">
+          <div class="eyebrow-tag">FLIGHT ARCHITECTURE</div>
+          <h2 class="mt-3 text-3xl font-bold text-white sm:text-5xl">ENGINEERED FOR RAPID REUSE</h2>
+        </div>
+        <div data-stagger-group class="mt-14 grid gap-px border border-white/15 bg-white/15 md:grid-cols-3">
+          <div data-stagger-item class="bg-black p-8 sm:p-10">
+            <div class="font-mono text-xs text-[#71717A]">01</div>
+            <h3 class="mt-4 text-xl font-bold text-white">HOT-STAGING SEPARATION</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#B5B5B5]">
+              Upper-stage engines ignite prior to booster separation, maximizing payload mass fraction while maintaining structural margin across heavy launches.
+            </p>
+          </div>
+          <div data-stagger-item class="bg-black p-8 sm:p-10">
+            <div class="font-mono text-xs text-[#71717A]">02</div>
+            <h3 class="mt-4 text-xl font-bold text-white">PROPULSIVE RETURN</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#B5B5B5]">
+              Hypersonic grid fins and gimbaled methalox engines guide the first-stage booster back to the launch mount for rapid inspection and reflyability.
+            </p>
+          </div>
+          <div data-stagger-item class="bg-black p-8 sm:p-10">
+            <div class="font-mono text-xs text-[#71717A]">03</div>
+            <h3 class="mt-4 text-xl font-bold text-white">DEDICATED RIDESHARE</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#B5B5B5]">
+              Modular deployment rings accommodate ORENA communications, navigation, and Earth-observation spacecraft in single or multi-plane drops.
+            </p>
+          </div>
+        </div>
+        <div class="mt-12 flex flex-wrap gap-4">
+          <a href="contact.html?inquiry=Launch%20Services" class="spx-btn">BOOK LAUNCH CAPACITY</a>
+          <a href="satellites.html" class="spx-btn">EXPLORE SATELLITES</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="assets/js/pages/vehicles.js"></script>
+</body>
+</html>

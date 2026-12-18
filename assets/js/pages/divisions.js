@@ -7,76 +7,62 @@ function renderDivisions() {
   if (!host) return;
 
   host.innerHTML = DIVISIONS.map((div, dIdx) => {
-    const bgClass = dIdx % 2 === 0 ? 'bg-[#020713]/45' : 'bg-[#061326]/55';
+    const bgClass = dIdx % 2 === 0 ? 'bg-black' : 'bg-[#050505]';
     return `
-      <section id="${div.id}" class="relative border-t border-telemetry ${bgClass} py-24 backdrop-blur-[2px] scroll-mt-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <!-- Division Banner Header -->
-          <div data-reveal class="grid items-center gap-10 lg:grid-cols-12">
+      <section id="${div.id}" class="relative border-t border-white/15 ${bgClass} py-24 scroll-mt-20">
+        <div class="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+          <div data-reveal class="grid items-center gap-12 lg:grid-cols-12">
             <div class="lg:col-span-6">
-              <span class="eyebrow-tag">${div.code}</span>
-              <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">${div.title}</h2>
-              <p class="mt-5 text-base leading-relaxed text-[#CBD5E1] sm:text-lg">${div.description}</p>
-              <div class="mt-7 flex flex-wrap gap-3">
-                <a href="contact.html?inquiry=${encodeURIComponent(div.title)}" class="btn-hero-primary">
-                  <span>Inquire About ${div.title}</span>
-                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
-                </a>
-                <a href="solutions.html" class="btn-hero-outline">
-                  <span>Related Solutions</span>
-                </a>
+              <div class="eyebrow-tag">${div.code}</div>
+              <h2 class="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">${div.title}</h2>
+              <p class="mt-5 text-sm leading-relaxed text-[#B5B5B5] sm:text-base">${div.description}</p>
+              <div class="mt-8 flex flex-wrap gap-4">
+                <a href="contact.html?inquiry=${encodeURIComponent(div.title)}" class="spx-btn">INQUIRE NOW</a>
+                <a href="solutions.html" class="spx-btn">VIEW SOLUTIONS</a>
               </div>
             </div>
             <div class="lg:col-span-6">
-              <div class="overflow-hidden rounded-2xl border border-[#91C7FF]/30 bg-[#08182B] shadow-2xl">
+              <div class="overflow-hidden border border-white/15 bg-[#080808]">
                 <img src="${div.image}" alt="${div.imageAlt}" width="1280" height="720" loading="lazy"
                   class="h-72 w-full object-cover sm:h-80" />
               </div>
             </div>
           </div>
 
-          <!-- Services Breakdown (Crisp White Cards over Space) -->
           <div data-stagger-group class="mt-16 grid gap-8 lg:grid-cols-2">
             ${div.services
               .map(
                 (srv, sIdx) => `
               <article id="${srv.id}" data-stagger-item data-motion-card
-                class="animated-border-card flex flex-col overflow-hidden rounded-2xl scroll-mt-24 ${
+                class="spx-panel flex flex-col overflow-hidden scroll-mt-24 ${
                   sIdx === div.services.length - 1 ? 'lg:col-span-2 lg:grid lg:grid-cols-12' : ''
                 }">
                 <div class="relative ${sIdx === div.services.length - 1 ? 'h-64 lg:col-span-5 lg:h-full' : 'h-56'} overflow-hidden">
                   <img src="${srv.image}" alt="${srv.name}" width="1200" height="675" loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
-                  <div class="absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-lg border border-white/40 bg-white/92 text-[#1D4ED8] backdrop-blur-md shadow-sm">
-                    <i data-lucide="${srv.icon}" class="h-5 w-5"></i>
-                  </div>
+                    class="h-full w-full object-cover opacity-85 transition-transform duration-700 hover:scale-105" />
                 </div>
-                <div class="flex flex-1 flex-col justify-between p-7 ${sIdx === div.services.length - 1 ? 'lg:col-span-7' : ''}">
+                <div class="flex flex-1 flex-col justify-between p-7 sm:p-8 ${sIdx === div.services.length - 1 ? 'lg:col-span-7' : ''}">
                   <div>
-                    <div class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#1D4ED8]">${div.code} · SERVICE 0${sIdx + 1}</div>
-                    <h3 class="mt-2 text-2xl font-bold text-[#0B1324]">${srv.name}</h3>
-                    <p class="mt-3 text-sm leading-relaxed text-[#0B1324]/90">${srv.summary}</p>
-                    <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">${srv.overview}</p>
+                    <div class="font-mono text-[10px] tracking-[0.2em] text-[#71717A]">${div.code} · 0${sIdx + 1}</div>
+                    <h3 class="mt-2 text-2xl font-bold text-white">${srv.name}</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-[#E4E4E7]">${srv.summary}</p>
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#9CA3AF]">${srv.overview}</p>
 
-                    <div class="mt-5 border-t border-card-light pt-4">
-                      <div class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#64748B]">TECHNICAL OVERVIEW</div>
-                      <ul class="mt-2.5 space-y-1.5">
-                        ${srv.specs
-                          .map(
-                            (sp) => `
-                          <li class="flex items-center gap-2 text-xs text-[#475569]">
-                            <span class="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]"></span>
-                            <span>${sp}</span>
-                          </li>`
-                          )
-                          .join('')}
-                      </ul>
+                    <div class="mt-6 border-t border-white/15 pt-4">
+                      ${srv.specs
+                        .map(
+                          (sp) => `
+                        <div class="flex items-center justify-between border-b border-white/10 py-2 text-xs">
+                          <span class="font-mono text-[#71717A]">SPEC</span>
+                          <span class="text-white">${sp}</span>
+                        </div>`
+                        )
+                        .join('')}
                     </div>
                   </div>
                   <div class="mt-6">
-                    <a href="contact.html?inquiry=${encodeURIComponent(srv.name)}" class="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] transition-colors hover:text-[#0B1324]">
-                      <span>Request Technical Consultation</span>
-                      <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                    <a href="contact.html?inquiry=${encodeURIComponent(srv.name)}" class="text-xs font-bold tracking-[0.14em] text-white hover:opacity-70">
+                      REQUEST BRIEF →
                     </a>
                   </div>
                 </div>
