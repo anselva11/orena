@@ -35,12 +35,12 @@ function renderEditorialShowcase() {
       return `
         <button type="button" data-select-featured="${idx}" aria-label="Show story 0${idx + 1}: ${entry.title}"
           class="group flex flex-col items-center gap-2 cursor-pointer focus-visible:outline-none">
-          <span class="font-mono text-xs transition-colors ${isAct ? 'font-bold text-[#0B1324]' : 'text-[#94A3B8] group-hover:text-[#0B1324]'}">
+          <span class="font-mono text-xs transition-colors ${isAct ? 'font-bold text-white' : 'text-[#94A3B8] group-hover:text-white'}">
             0${idx + 1}
           </span>
           ${
             isAct
-              ? '<span class="h-10 w-px bg-gradient-to-b from-[#1D4ED8] via-[#3B82F6] to-transparent transition-all"></span>'
+              ? '<span class="h-10 w-px bg-gradient-to-b from-[#4A9EFF] via-[#91C7FF] to-transparent transition-all"></span>'
               : ''
           }
         </button>
@@ -146,7 +146,7 @@ function renderNewsGrid() {
               </h3>
               <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">${item.excerpt}</p>
             </div>
-            <div class="mt-6 flex items-center justify-between border-t border-telemetry pt-4">
+            <div class="mt-6 flex items-center justify-between border-t border-card-light pt-4">
               <span class="font-mono text-xs text-[#64748B]">${item.readTime}</span>
               <a href="article.html?slug=${item.slug}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1324] hover:text-[#1D4ED8]">
                 <span>Read More</span>

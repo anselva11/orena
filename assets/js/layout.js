@@ -1,5 +1,5 @@
 // Shared navigation bar, footer, dropdowns, mobile menu, and Lucide icon hydration
-// Supports clean light corporate UI across all pages, with dark-over-space transparent navbar on homepage top.
+// Integrated seamlessly over ORENA's cosmic space backgrounds.
 import { createIcons, icons } from '../vendor/lucide.js';
 import { animate } from '../vendor/motion.js';
 import { COMPANY } from './data.js';
@@ -8,7 +8,7 @@ import { initAmbientSpace } from './ambient-space.js';
 
 function makeLogoSvg(idSuffix = 'nav') {
   return `
-  <svg class="brand-logo-svg h-9 w-9 shrink-0 transition-colors duration-200" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <svg class="h-9 w-9 shrink-0 text-white" viewBox="0 0 64 64" fill="none" aria-hidden="true">
     <defs>
       <mask id="${idSuffix}-orena-cut">
         <rect width="64" height="64" fill="white"/>
@@ -21,10 +21,10 @@ function makeLogoSvg(idSuffix = 'nav') {
     <path d="M12.2 43.8C7.8 38.5 14.5 27.2 26.8 18.8C39.2 10.4 51.8 8.3 55.6 13.8C58.2 17.5 55.4 24.4 49.4 31.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
     <path d="M12.2 43.8C16.2 48.8 27.5 45.2 38.8 37.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
     <path d="M24.8 10.2C19.6 9.8 17.8 18.5 21.2 30.4C24.6 42.3 32.8 52.6 40.4 53.8C45.8 54.6 48.4 49.2 47.4 41.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-    <path d="M13.5 45.2C19.2 43.2 25.4 39.4 30.6 34.4" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
-    <path d="M31.6 33.6C35.2 29.8 39.5 25.2 43.4 21.6C40.5 26.1 36.8 31.2 33.4 35.4Z" fill="#3B82F6"/>
+    <path d="M13.5 45.2C19.2 43.2 25.4 39.4 30.6 34.4" stroke="#4A9EFF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M31.6 33.6C35.2 29.8 39.5 25.2 43.4 21.6C40.5 26.1 36.8 31.2 33.4 35.4Z" fill="#91C7FF"/>
     <circle cx="16.5" cy="31.5" r="2.3" fill="currentColor"/>
-    <circle cx="46.2" cy="24.5" r="2.3" fill="#2563EB"/>
+    <circle cx="46.2" cy="24.5" r="2.3" fill="#4A9EFF"/>
     <circle cx="33.8" cy="43.8" r="2.2" fill="currentColor"/>
   </svg>`;
 }
@@ -57,7 +57,6 @@ export function renderNavbar() {
   const host = document.getElementById('site-navbar');
   if (!host) return;
   const current = getCurrentPage();
-  const hasDarkHero = Boolean(document.getElementById('hero-stars'));
 
   const isActive = (target) => {
     if (target === 'news.html' && current === 'article.html') return true;
@@ -65,31 +64,25 @@ export function renderNavbar() {
   };
 
   const navLinkClass = (target) =>
-    `nav-link-item relative px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-      isActive(target) ? 'is-current' : ''
+    `relative px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+      isActive(target) ? 'text-white' : 'text-[#CBD5E1] hover:text-white'
     }`;
 
   const activeBar = (target) =>
     isActive(target)
-      ? '<span class="nav-active-bar absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-[#1D4ED8]"></span>'
+      ? '<span class="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-[#4A9EFF] shadow-[0_0_12px_#4A9EFF]"></span>'
       : '';
 
   host.innerHTML = `
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <header id="top-nav" data-has-dark-hero="${hasDarkHero}" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-      hasDarkHero ? 'bg-transparent text-white' : 'glass-nav-scrolled text-[#0B1324]'
-    }">
+    <header id="top-nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-transparent text-white">
       <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <!-- Brand -->
         <a href="index.html" class="group flex items-center gap-3 focus-visible:outline-none" aria-label="ORENA Space Systems Home">
-          <span class="nav-brand-logo ${hasDarkHero ? 'text-white' : 'text-[#0B1324]'}">${makeLogoSvg('nav')}</span>
+          ${makeLogoSvg('nav')}
           <div class="flex flex-col leading-none">
-            <span class="nav-brand-title font-[Space_Grotesk] text-lg font-bold tracking-[0.18em] transition-colors ${
-              hasDarkHero ? 'text-white group-hover:text-[#91C7FF]' : 'text-[#0B1324] group-hover:text-[#1D4ED8]'
-            }">ORENA</span>
-            <span class="nav-brand-sub mt-0.5 font-[Inter] text-[10px] font-medium tracking-[0.26em] ${
-              hasDarkHero ? 'text-[#A8B5C8]' : 'text-[#64748B]'
-            }">SPACE SYSTEMS</span>
+            <span class="font-[Space_Grotesk] text-lg font-bold tracking-[0.18em] text-white transition-colors group-hover:text-[#91C7FF]">ORENA</span>
+            <span class="mt-0.5 font-[Inter] text-[10px] font-medium tracking-[0.26em] text-[#CBD5E1]">SPACE SYSTEMS</span>
           </div>
         </a>
 
@@ -106,17 +99,17 @@ export function renderNavbar() {
               <i data-lucide="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200"></i>
               ${activeBar('divisions.html')}
             </button>
-            <div data-dropdown-menu class="invisible opacity-0 pointer-events-none absolute left-1/2 top-full mt-3 w-80 -translate-x-1/2 rounded-xl glass-panel p-2 text-[#0B1324]">
-              <div class="px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">Specialized Pillars</div>
+            <div data-dropdown-menu class="invisible opacity-0 pointer-events-none absolute left-1/2 top-full mt-3 w-80 -translate-x-1/2 rounded-xl glass-panel p-2 text-white">
+              <div class="px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#91C7FF]">Specialized Pillars</div>
               ${DIVISIONS_DROPDOWN.map(
                 (item) => `
-                <a href="${item.href}" class="block rounded-lg px-3 py-2.5 transition-colors hover:bg-[#EFF6FF]">
-                  <div class="text-sm font-semibold text-[#0B1324]">${item.label}</div>
-                  <div class="mt-0.5 text-xs text-[#475569]">${item.desc}</div>
+                <a href="${item.href}" class="block rounded-lg px-3 py-2.5 transition-colors hover:bg-[#4A9EFF]/15">
+                  <div class="text-sm font-semibold text-white">${item.label}</div>
+                  <div class="mt-0.5 text-xs text-[#CBD5E1]">${item.desc}</div>
                 </a>`
               ).join('')}
               <div class="mt-1 border-t border-telemetry pt-1">
-                <a href="divisions.html" class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-[#1D4ED8] hover:bg-[#EFF6FF]">
+                <a href="divisions.html" class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-[#91C7FF] hover:bg-[#4A9EFF]/15">
                   <span>View All Divisions</span>
                   <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
                 </a>
@@ -132,11 +125,11 @@ export function renderNavbar() {
               <i data-lucide="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200"></i>
               ${activeBar('solutions.html')}
             </button>
-            <div data-dropdown-menu class="invisible opacity-0 pointer-events-none absolute left-1/2 top-full mt-3 w-72 -translate-x-1/2 rounded-xl glass-panel p-2 text-[#0B1324]">
-              <div class="px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">Solutions Catalogue</div>
+            <div data-dropdown-menu class="invisible opacity-0 pointer-events-none absolute left-1/2 top-full mt-3 w-72 -translate-x-1/2 rounded-xl glass-panel p-2 text-white">
+              <div class="px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#91C7FF]">Solutions Catalogue</div>
               ${SOLUTIONS_DROPDOWN.map(
                 (item) => `
-                <a href="${item.href}" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#475569] transition-colors hover:bg-[#EFF6FF] hover:text-[#0B1324]">
+                <a href="${item.href}" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#CBD5E1] transition-colors hover:bg-[#4A9EFF]/15 hover:text-white">
                   <span>${item.label}</span>
                   <i data-lucide="chevron-right" class="h-3.5 w-3.5 opacity-60"></i>
                 </a>`
@@ -151,37 +144,31 @@ export function renderNavbar() {
 
         <!-- Right CTA + Mobile Trigger -->
         <div class="flex items-center gap-3">
-          <a id="nav-contact-cta" href="contact.html" class="hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all ${
-            hasDarkHero
-              ? 'border border-[#91C7FF]/40 bg-[#08182B]/70 text-white backdrop-blur-md hover:border-[#4A9EFF] hover:bg-[#4A9EFF]/20'
-              : 'border border-slate-300 bg-[#0B1324] text-white hover:bg-[#1D4ED8] hover:border-[#1D4ED8]'
-          }">
+          <a href="contact.html" class="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#91C7FF]/40 bg-[#08182B]/75 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-md transition-all hover:border-[#4A9EFF] hover:bg-[#4A9EFF]/20 hover:shadow-[0_0_24px_rgba(74,158,255,0.3)]">
             <span>Contact Us</span>
-            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            <i data-lucide="arrow-up-right" class="h-4 w-4 text-[#91C7FF]"></i>
           </a>
 
           <button id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu-drawer"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border lg:hidden ${
-              hasDarkHero ? 'border-white/25 bg-[#08182B]/80 text-white' : 'border-slate-300 bg-white text-[#0B1324]'
-            }">
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-telemetry bg-[#08182B]/80 text-white lg:hidden">
             <i data-lucide="menu" class="h-5 w-5"></i>
           </button>
         </div>
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="mobile-menu-drawer" class="hidden border-t border-telemetry bg-white/98 backdrop-blur-xl text-[#0B1324] lg:hidden">
+      <div id="mobile-menu-drawer" class="hidden border-t border-telemetry bg-[#020713]/96 backdrop-blur-xl text-white lg:hidden">
         <div class="mx-auto max-w-7xl space-y-1 px-4 py-5 sm:px-6">
-          <a href="index.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('index.html') ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'text-[#475569] hover:text-[#0B1324]'}">Home</a>
-          <a href="about.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('about.html') ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'text-[#475569] hover:text-[#0B1324]'}">About</a>
-          <a href="divisions.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('divisions.html') ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'text-[#475569] hover:text-[#0B1324]'}">Our Divisions</a>
+          <a href="index.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('index.html') ? 'bg-[#4A9EFF]/15 text-white' : 'text-[#CBD5E1] hover:text-white'}">Home</a>
+          <a href="about.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('about.html') ? 'bg-[#4A9EFF]/15 text-white' : 'text-[#CBD5E1] hover:text-white'}">About</a>
+          <a href="divisions.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('divisions.html') ? 'bg-[#4A9EFF]/15 text-white' : 'text-[#CBD5E1] hover:text-white'}">Our Divisions</a>
           <div class="pl-4 space-y-1 border-l border-telemetry ml-3">
-            ${DIVISIONS_DROPDOWN.map((d) => `<a href="${d.href}" class="block py-1.5 text-sm text-[#475569] hover:text-[#1D4ED8]">${d.label}</a>`).join('')}
+            ${DIVISIONS_DROPDOWN.map((d) => `<a href="${d.href}" class="block py-1.5 text-sm text-[#CBD5E1] hover:text-[#91C7FF]">${d.label}</a>`).join('')}
           </div>
-          <a href="solutions.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('solutions.html') ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'text-[#475569] hover:text-[#0B1324]'}">Solutions</a>
-          <a href="mission-control.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('mission-control.html') ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'text-[#475569] hover:text-[#0B1324]'}">Mission Control</a>
-          <a href="careers.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('careers.html') ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'text-[#475569] hover:text-[#0B1324]'}">Careers</a>
-          <a href="news.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('news.html') ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'text-[#475569] hover:text-[#0B1324]'}">News</a>
+          <a href="solutions.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('solutions.html') ? 'bg-[#4A9EFF]/15 text-white' : 'text-[#CBD5E1] hover:text-white'}">Solutions</a>
+          <a href="mission-control.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('mission-control.html') ? 'bg-[#4A9EFF]/15 text-white' : 'text-[#CBD5E1] hover:text-white'}">Mission Control</a>
+          <a href="careers.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('careers.html') ? 'bg-[#4A9EFF]/15 text-white' : 'text-[#CBD5E1] hover:text-white'}">Careers</a>
+          <a href="news.html" class="block rounded-lg px-3 py-2.5 text-base font-medium ${isActive('news.html') ? 'bg-[#4A9EFF]/15 text-white' : 'text-[#CBD5E1] hover:text-white'}">News</a>
           <div class="pt-3">
             <a href="contact.html" class="btn-primary w-full justify-center">Contact Us</a>
           </div>
@@ -190,89 +177,21 @@ export function renderNavbar() {
     </header>
   `;
 
-  setupNavBehavior(hasDarkHero);
+  setupNavBehavior();
 }
 
-function applyNavTheme(header, isLightSurface) {
-  const brandLogo = header.querySelector('.nav-brand-logo');
-  const brandTitle = header.querySelector('.nav-brand-title');
-  const brandSub = header.querySelector('.nav-brand-sub');
-  const navLinks = header.querySelectorAll('.nav-link-item');
-  const cta = document.getElementById('nav-contact-cta');
-  const toggleBtn = document.getElementById('mobile-menu-toggle');
-
-  if (isLightSurface) {
-    header.classList.add('glass-nav-scrolled', 'text-[#0B1324]');
-    header.classList.remove('bg-transparent', 'text-white');
-    if (brandLogo) {
-      brandLogo.classList.add('text-[#0B1324]');
-      brandLogo.classList.remove('text-white');
-    }
-    if (brandTitle) {
-      brandTitle.classList.add('text-[#0B1324]');
-      brandTitle.classList.remove('text-white');
-    }
-    if (brandSub) {
-      brandSub.classList.add('text-[#64748B]');
-      brandSub.classList.remove('text-[#A8B5C8]');
-    }
-    navLinks.forEach((l) => {
-      const cur = l.classList.contains('is-current');
-      l.classList.toggle('text-[#0B1324]', cur);
-      l.classList.toggle('text-[#475569]', !cur);
-      l.classList.remove('text-white', 'text-[#A8B5C8]');
-      l.classList.add('hover:text-[#0B1324]');
-      l.classList.remove('hover:text-white');
-    });
-    if (cta) {
-      cta.className =
-        'hidden sm:inline-flex items-center gap-2 rounded-full border border-[#0B1324] bg-[#0B1324] px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-[#1D4ED8] hover:border-[#1D4ED8]';
-    }
-    if (toggleBtn) {
-      toggleBtn.className =
-        'inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-[#0B1324] lg:hidden';
-    }
-  } else {
-    header.classList.remove('glass-nav-scrolled', 'text-[#0B1324]');
-    header.classList.add('bg-transparent', 'text-white');
-    if (brandLogo) {
-      brandLogo.classList.add('text-white');
-      brandLogo.classList.remove('text-[#0B1324]');
-    }
-    if (brandTitle) {
-      brandTitle.classList.add('text-white');
-      brandTitle.classList.remove('text-[#0B1324]');
-    }
-    if (brandSub) {
-      brandSub.classList.add('text-[#A8B5C8]');
-      brandSub.classList.remove('text-[#64748B]');
-    }
-    navLinks.forEach((l) => {
-      const cur = l.classList.contains('is-current');
-      l.classList.toggle('text-white', cur);
-      l.classList.toggle('text-[#A8B5C8]', !cur);
-      l.classList.remove('text-[#0B1324]', 'text-[#475569]');
-      l.classList.add('hover:text-white');
-      l.classList.remove('hover:text-[#0B1324]');
-    });
-    if (cta) {
-      cta.className =
-        'hidden sm:inline-flex items-center gap-2 rounded-full border border-[#91C7FF]/40 bg-[#08182B]/70 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-md transition-all hover:border-[#4A9EFF] hover:bg-[#4A9EFF]/20';
-    }
-    if (toggleBtn) {
-      toggleBtn.className =
-        'inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 bg-[#08182B]/80 text-white lg:hidden';
-    }
-  }
-}
-
-function setupNavBehavior(hasDarkHero) {
+function setupNavBehavior() {
   const header = document.getElementById('top-nav');
   if (!header) return;
 
   const updateScroll = () => {
-    const scrolled = window.scrollY > 28;
-    applyNavTheme(header, !hasDarkHero || scrolled);
+    if (window.scrollY > 28) {
+      header.classList.add('glass-nav-scrolled');
+      header.classList.remove('bg-transparent');
+    } else {
+      header.classList.remove('glass-nav-scrolled');
+      header.classList.add('bg-transparent');
+    }
   };
   updateScroll();
   window.addEventListener('scroll', updateScroll, { passive: true });
@@ -344,10 +263,9 @@ function setupNavBehavior(hasDarkHero) {
       toggleBtn.setAttribute('aria-expanded', String(!isOpen));
       if (isOpen) {
         drawer.classList.add('hidden');
-        updateScroll();
       } else {
         drawer.classList.remove('hidden');
-        applyNavTheme(header, true);
+        header.classList.add('glass-nav-scrolled');
         if (!prefersReducedMotion()) {
           animate(drawer, { opacity: [0, 1], y: [-8, 0] }, { duration: 0.24, ease: 'easeOut' });
         }
@@ -361,25 +279,25 @@ export function renderFooter() {
   if (!host) return;
 
   host.innerHTML = `
-    <footer class="relative border-t border-telemetry bg-[#F8FAFC] pt-16 pb-10 text-[#0B1324]">
+    <footer class="relative border-t border-telemetry bg-[#020713]/85 backdrop-blur-md pt-16 pb-10 text-white">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid gap-12 lg:grid-cols-12">
           <!-- Brand Column -->
           <div class="lg:col-span-4 space-y-5">
-            <a href="index.html" class="inline-flex items-center gap-3 text-[#0B1324]">
+            <a href="index.html" class="inline-flex items-center gap-3 text-white">
               ${makeLogoSvg('footer')}
               <div class="flex flex-col leading-none">
-                <span class="font-[Space_Grotesk] text-lg font-bold tracking-[0.18em] text-[#0B1324]">ORENA</span>
-                <span class="mt-0.5 font-[Inter] text-[10px] font-medium tracking-[0.26em] text-[#64748B]">SPACE SYSTEMS</span>
+                <span class="font-[Space_Grotesk] text-lg font-bold tracking-[0.18em] text-white">ORENA</span>
+                <span class="mt-0.5 font-[Inter] text-[10px] font-medium tracking-[0.26em] text-[#CBD5E1]">SPACE SYSTEMS</span>
               </div>
             </a>
-            <p class="max-w-sm text-sm leading-relaxed text-[#475569]">
+            <p class="max-w-sm text-sm leading-relaxed text-[#CBD5E1]">
               Advancing Space Data &amp; Intelligence and modular Satellite Technology for a more informed, connected, and resilient planet.
             </p>
-            <p class="font-mono text-xs tracking-[0.18em] text-[#1D4ED8]">EXPLORING. CONNECTING. INNOVATING.</p>
+            <p class="font-mono text-xs tracking-[0.18em] text-[#91C7FF]">EXPLORING. CONNECTING. INNOVATING.</p>
             <div class="flex items-center gap-3 pt-1">
               <a href="${COMPANY.social.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="ORENA on LinkedIn"
-                class="flex h-9 w-9 items-center justify-center rounded-full border border-telemetry bg-white text-[#475569] transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8]">
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-telemetry bg-[#08182B] text-[#CBD5E1] transition-colors hover:border-[#4A9EFF] hover:text-white">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
                   <rect width="4" height="12" x="2" y="9"/>
@@ -387,13 +305,13 @@ export function renderFooter() {
                 </svg>
               </a>
               <a href="${COMPANY.social.x}" target="_blank" rel="noopener noreferrer" aria-label="ORENA on X"
-                class="flex h-9 w-9 items-center justify-center rounded-full border border-telemetry bg-white text-[#475569] transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8]">
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-telemetry bg-[#08182B] text-[#CBD5E1] transition-colors hover:border-[#4A9EFF] hover:text-white">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 4l16 16M20 4L4 20"/>
                 </svg>
               </a>
               <a href="${COMPANY.social.youtube}" target="_blank" rel="noopener noreferrer" aria-label="ORENA Media"
-                class="flex h-9 w-9 items-center justify-center rounded-full border border-telemetry bg-white text-[#475569] transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8]">
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-telemetry bg-[#08182B] text-[#CBD5E1] transition-colors hover:border-[#4A9EFF] hover:text-white">
                 <i data-lucide="play" class="h-4 w-4"></i>
               </a>
             </div>
@@ -402,62 +320,62 @@ export function renderFooter() {
           <!-- Navigation -->
           <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5">
             <div>
-              <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0B1324]">Company</h3>
-              <ul class="mt-4 space-y-2.5 text-sm text-[#475569]">
-                <li><a href="index.html" class="transition-colors hover:text-[#1D4ED8]">Home</a></li>
-                <li><a href="about.html" class="transition-colors hover:text-[#1D4ED8]">About ORENA</a></li>
-                <li><a href="mission-control.html" class="transition-colors hover:text-[#1D4ED8]">Mission Control</a></li>
-                <li><a href="careers.html" class="transition-colors hover:text-[#1D4ED8]">Careers</a></li>
-                <li><a href="news.html" class="transition-colors hover:text-[#1D4ED8]">News &amp; Insights</a></li>
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white">Company</h3>
+              <ul class="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
+                <li><a href="index.html" class="transition-colors hover:text-[#91C7FF]">Home</a></li>
+                <li><a href="about.html" class="transition-colors hover:text-[#91C7FF]">About ORENA</a></li>
+                <li><a href="mission-control.html" class="transition-colors hover:text-[#91C7FF]">Mission Control</a></li>
+                <li><a href="careers.html" class="transition-colors hover:text-[#91C7FF]">Careers</a></li>
+                <li><a href="news.html" class="transition-colors hover:text-[#91C7FF]">News &amp; Insights</a></li>
               </ul>
             </div>
             <div>
-              <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0B1324]">Divisions</h3>
-              <ul class="mt-4 space-y-2.5 text-sm text-[#475569]">
-                <li><a href="divisions.html#space-data-intelligence" class="transition-colors hover:text-[#1D4ED8]">Space Data &amp; Intelligence</a></li>
-                <li><a href="divisions.html#earth-observation" class="transition-colors hover:text-[#1D4ED8]">Earth Observation</a></li>
-                <li><a href="divisions.html#maritime-intelligence" class="transition-colors hover:text-[#1D4ED8]">Maritime Intelligence</a></li>
-                <li><a href="divisions.html#satellite-technology" class="transition-colors hover:text-[#1D4ED8]">Satellite Technology</a></li>
-                <li><a href="divisions.html#cubesat-development" class="transition-colors hover:text-[#1D4ED8]">CubeSat Development</a></li>
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white">Divisions</h3>
+              <ul class="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
+                <li><a href="divisions.html#space-data-intelligence" class="transition-colors hover:text-[#91C7FF]">Space Data &amp; Intelligence</a></li>
+                <li><a href="divisions.html#earth-observation" class="transition-colors hover:text-[#91C7FF]">Earth Observation</a></li>
+                <li><a href="divisions.html#maritime-intelligence" class="transition-colors hover:text-[#91C7FF]">Maritime Intelligence</a></li>
+                <li><a href="divisions.html#satellite-technology" class="transition-colors hover:text-[#91C7FF]">Satellite Technology</a></li>
+                <li><a href="divisions.html#cubesat-development" class="transition-colors hover:text-[#91C7FF]">CubeSat Development</a></li>
               </ul>
             </div>
             <div>
-              <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0B1324]">Solutions</h3>
-              <ul class="mt-4 space-y-2.5 text-sm text-[#475569]">
-                <li><a href="solutions.html#earth-observation" class="transition-colors hover:text-[#1D4ED8]">Earth Observation</a></li>
-                <li><a href="solutions.html#satellite-communication" class="transition-colors hover:text-[#1D4ED8]">Satellite Comms</a></li>
-                <li><a href="solutions.html#geospatial-intelligence" class="transition-colors hover:text-[#1D4ED8]">Geospatial Intel</a></li>
-                <li><a href="solutions.html#satellite-systems" class="transition-colors hover:text-[#1D4ED8]">Satellite Systems</a></li>
-                <li><a href="solutions.html#ground-station" class="transition-colors hover:text-[#1D4ED8]">Ground Stations</a></li>
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white">Solutions</h3>
+              <ul class="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
+                <li><a href="solutions.html#earth-observation" class="transition-colors hover:text-[#91C7FF]">Earth Observation</a></li>
+                <li><a href="solutions.html#satellite-communication" class="transition-colors hover:text-[#91C7FF]">Satellite Comms</a></li>
+                <li><a href="solutions.html#geospatial-intelligence" class="transition-colors hover:text-[#91C7FF]">Geospatial Intel</a></li>
+                <li><a href="solutions.html#satellite-systems" class="transition-colors hover:text-[#91C7FF]">Satellite Systems</a></li>
+                <li><a href="solutions.html#ground-station" class="transition-colors hover:text-[#91C7FF]">Ground Stations</a></li>
               </ul>
             </div>
           </div>
 
           <!-- Contact Info -->
           <div class="lg:col-span-3 space-y-4">
-            <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0B1324]">Connect</h3>
-            <ul class="space-y-3 text-sm text-[#475569]">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white">Connect</h3>
+            <ul class="space-y-3 text-sm text-[#CBD5E1]">
               <li class="flex items-start gap-2.5">
-                <i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
-                <a href="mailto:${COMPANY.email}" class="transition-colors hover:text-[#1D4ED8] break-all">${COMPANY.email}</a>
+                <i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
+                <a href="mailto:${COMPANY.email}" class="transition-colors hover:text-white break-all">${COMPANY.email}</a>
               </li>
               <li class="flex items-start gap-2.5">
-                <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]"></i>
+                <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-[#4A9EFF]"></i>
                 <span>${COMPANY.headquarters}</span>
               </li>
             </ul>
-            <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] transition-colors hover:text-[#0B1324]">
+            <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#91C7FF] transition-colors hover:text-white">
               <span>Initiate Partnership Inquiry</span>
               <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>
           </div>
         </div>
 
-        <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-telemetry pt-8 text-xs text-[#64748B] sm:flex-row sm:items-center">
+        <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-telemetry pt-8 text-xs text-[#A8B5C8] sm:flex-row sm:items-center">
           <p>&copy; <span id="copyright-year">2026</span> ${COMPANY.name}. All rights reserved.</p>
           <div class="flex flex-wrap items-center gap-6">
-            <a href="privacy.html" class="transition-colors hover:text-[#0B1324]">Privacy Policy</a>
-            <a href="terms.html" class="transition-colors hover:text-[#0B1324]">Terms of Service</a>
+            <a href="privacy.html" class="transition-colors hover:text-white">Privacy Policy</a>
+            <a href="terms.html" class="transition-colors hover:text-white">Terms of Service</a>
           </div>
         </div>
       </div>

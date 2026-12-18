@@ -11,39 +11,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body class="bg-white text-[#0B1324] antialiased">
+<body class="bg-[#020713] text-white antialiased">
   <div id="site-navbar"></div>
 
   <main id="main-content">
     <article class="relative overflow-hidden bg-transparent pt-32 pb-20 sm:pt-40">
       <div class="pointer-events-none absolute inset-x-0 top-0 h-[440px] overflow-hidden" aria-hidden="true">
-        <img id="article-ambient-bg" src="assets/images/insight-eo.webp" alt="" class="h-full w-full object-cover opacity-14 blur-[2px] scale-105" />
-        <div class="absolute inset-0 bg-gradient-to-b from-white/75 via-white/88 to-white"></div>
+        <img id="article-ambient-bg" src="assets/images/insight-eo.webp" alt="" class="h-full w-full object-cover opacity-40 blur-[2px] scale-105" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#020713]/80 via-[#020713]/72 to-[#020713]"></div>
       </div>
       <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <a href="news.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] transition-colors hover:text-[#0B1324]">
+        <a href="news.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#91C7FF] transition-colors hover:text-white">
           <i data-lucide="arrow-left" class="h-4 w-4"></i>
           <span>Back to News &amp; Insights</span>
         </a>
 
         <div class="mt-8 flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.16em]">
-          <span id="article-category" class="font-semibold text-[#1D4ED8]"></span>
+          <span id="article-category" class="font-semibold text-[#91C7FF]"></span>
           <span class="text-[#94A3B8]">•</span>
-          <span id="article-series" class="text-[#64748B]"></span>
+          <span id="article-series" class="text-[#CBD5E1]"></span>
         </div>
 
-        <h1 id="article-title" class="mt-4 text-3xl font-bold tracking-tight text-[#0B1324] sm:text-5xl"></h1>
+        <h1 id="article-title" class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl"></h1>
 
-        <div class="mt-8 overflow-hidden rounded-2xl border border-telemetry bg-white shadow-md">
+        <div class="mt-8 overflow-hidden rounded-2xl border border-[#91C7FF]/30 bg-[#08182B] shadow-2xl">
           <img id="article-hero-img" src="assets/images/insight-eo.webp" alt="" width="1200" height="675" class="h-72 w-full object-cover sm:h-96" />
         </div>
 
-        <p id="article-lead" class="mt-10 border-l-2 border-[#1D4ED8] pl-5 text-lg leading-relaxed text-[#0B1324] sm:text-xl"></p>
-
-        <div id="article-sections-host" class="mt-10 space-y-8 border-t border-telemetry pt-10"></div>
+        <!-- Crisp White Reading Sheet floating over Space -->
+        <div class="mt-10 rounded-2xl border border-[#91C7FF]/30 bg-white/97 p-7 text-[#0B1324] shadow-2xl sm:p-10">
+          <p id="article-lead" class="border-l-2 border-[#1D4ED8] pl-5 text-lg leading-relaxed text-[#0B1324] sm:text-xl"></p>
+          <div id="article-sections-host" class="mt-10 space-y-8 border-t border-card-light pt-10"></div>
+        </div>
 
         <!-- Article CTA -->
-        <div class="mt-14 rounded-2xl border border-telemetry bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+        <div class="mt-10 rounded-2xl border border-[#91C7FF]/30 bg-white/97 p-7 sm:p-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-center shadow-xl">
           <div>
             <div class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#1D4ED8]">DISCUSS WITH ORENA</div>
             <h3 class="mt-1.5 text-xl font-bold text-[#0B1324]">Explore How This Applies to Your Mission</h3>
@@ -57,9 +59,9 @@
     </article>
 
     <!-- Related Insights -->
-    <section class="border-t border-telemetry bg-[#F4F7FC]/75 py-20 backdrop-blur-[2px]">
+    <section class="border-t border-telemetry bg-[#061326]/55 py-20 backdrop-blur-[2px]">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-[#1D4ED8]">CONTINUE READING</h2>
+        <h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-[#91C7FF]">CONTINUE READING</h2>
         <div id="article-related-host" class="mt-6 grid gap-6 md:grid-cols-2"></div>
       </div>
     </section>

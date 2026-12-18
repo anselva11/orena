@@ -3,13 +3,13 @@
 @source "../../assets/js/**/*.js";
 
 @theme {
-  --color-space-950: #FFFFFF;
-  --color-space-900: #F4F7FC;
-  --color-space-850: #FFFFFF;
-  --color-accent-primary: #1D4ED8;
-  --color-accent-secondary: #2563EB;
-  --color-text-primary: #0B1324;
-  --color-text-secondary: #475569;
+  --color-space-950: #020713;
+  --color-space-900: #061326;
+  --color-space-850: #08182B;
+  --color-accent-primary: #4A9EFF;
+  --color-accent-secondary: #91C7FF;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #CBD5E1;
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -18,20 +18,20 @@
 
 @layer base {
   :root {
-    color-scheme: light;
-    --bg-primary: #FFFFFF;
-    --bg-secondary: #F4F7FC;
+    color-scheme: dark;
+    --bg-primary: #020713;
+    --bg-secondary: #061326;
     --bg-card: #FFFFFF;
-    --accent-primary: #1D4ED8;
-    --accent-secondary: #2563EB;
-    --text-primary: #0B1324;
-    --text-secondary: #475569;
-    --border-subtle: rgba(15, 23, 42, 0.11);
+    --accent-primary: #4A9EFF;
+    --accent-secondary: #91C7FF;
+    --text-primary: #FFFFFF;
+    --text-secondary: #CBD5E1;
+    --border-subtle: rgba(145, 199, 255, 0.20);
   }
 
   html {
-    background-color: #FFFFFF;
-    color: #0B1324;
+    background-color: #020713;
+    color: #FFFFFF;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     overflow-x: clip;
@@ -47,8 +47,8 @@
   }
 
   body {
-    background-color: #FFFFFF;
-    color: #0B1324;
+    background-color: #020713;
+    color: #FFFFFF;
     overflow-x: clip;
     max-width: 100%;
     min-height: 100vh;
@@ -60,54 +60,59 @@
   }
 
   ::selection {
-    background-color: rgba(29, 78, 216, 0.16);
-    color: #0B1324;
+    background-color: rgba(74, 158, 255, 0.32);
+    color: #FFFFFF;
   }
 
   :focus-visible {
-    outline: 2px solid #2563EB;
+    outline: 2px solid #4A9EFF;
     outline-offset: 2px;
   }
 }
 
-/* Clean Aerospace Light Design Primitives */
+/* Aerospace Space-Theme Surfaces & Borders */
 .border-telemetry {
-  border-color: rgba(15, 23, 42, 0.11);
+  border-color: rgba(145, 199, 255, 0.20);
+}
+
+.border-card-light {
+  border-color: rgba(15, 23, 42, 0.10);
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(6, 19, 38, 0.90);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(15, 23, 42, 0.10);
-  box-shadow: 0 20px 45px -16px rgba(15, 23, 42, 0.14);
+  border: 1px solid rgba(145, 199, 255, 0.22);
+  box-shadow: 0 24px 55px -16px rgba(2, 7, 19, 0.85);
 }
 
 .glass-nav-scrolled {
-  background: rgba(255, 255, 255, 0.90);
+  background: rgba(2, 7, 19, 0.82);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.09);
-  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.10);
+  border-bottom: 1px solid rgba(145, 199, 255, 0.16);
+  box-shadow: 0 12px 36px -14px rgba(2, 7, 19, 0.8);
 }
 
 .orbital-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(29, 78, 216, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(29, 78, 216, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(74, 158, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(74, 158, 255, 0.055) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .radial-atmosphere {
-  background: radial-gradient(ellipse 75% 55% at 50% 100%, rgba(37, 99, 235, 0.10), rgba(244, 247, 252, 0) 70%);
+  background: radial-gradient(ellipse 75% 55% at 50% 100%, rgba(74, 158, 255, 0.22), rgba(2, 7, 19, 0) 70%);
 }
 
-/* Subtle animated border highlight & cursor spotlight on clean white cards */
+/* Clean Crisp White Cards floating cleanly over Deep Space backgrounds */
 .animated-border-card {
   position: relative;
-  background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.10);
-  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.97);
+  color: #0B1324;
+  border: 1px solid rgba(145, 199, 255, 0.35);
+  box-shadow: 0 22px 54px -22px rgba(2, 7, 19, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
   transition: border-color 0.3s ease, box-shadow 0.35s ease;
 }
 
@@ -118,7 +123,7 @@
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(37, 99, 235, 0.065),
+    rgba(37, 99, 235, 0.075),
     transparent 65%
   );
   opacity: 0;
@@ -132,8 +137,8 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(125deg, rgba(37, 99, 235, 0.0) 20%, rgba(37, 99, 235, 0.55) 50%, rgba(37, 99, 235, 0.0) 80%);
+  padding: 1.5px;
+  background: linear-gradient(125deg, rgba(74, 158, 255, 0.0) 20%, rgba(74, 158, 255, 0.85) 50%, rgba(145, 199, 255, 0.0) 80%);
   background-size: 220% 220%;
   background-position: 0% 0%;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -146,8 +151,8 @@
 }
 
 .animated-border-card:hover {
-  border-color: rgba(37, 99, 235, 0.35);
-  box-shadow: 0 24px 54px -20px rgba(29, 78, 216, 0.20), 0 6px 16px -4px rgba(15, 23, 42, 0.07);
+  border-color: rgba(145, 199, 255, 0.75);
+  box-shadow: 0 28px 65px -20px rgba(74, 158, 255, 0.36), 0 12px 30px -10px rgba(2, 7, 19, 0.85);
 }
 
 .animated-border-card:hover::after {
@@ -159,23 +164,7 @@
   background-position: 100% 100%;
 }
 
-/* Slow orbital SVG dash drift */
-@keyframes orbit-dash-drift {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -140; }
-}
-
-.orbit-dash-anim {
-  animation: orbit-dash-drift 28s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orbit-dash-anim {
-    animation: none;
-  }
-}
-
-/* Primary & Secondary Clean Aerospace Buttons */
+/* Primary & Secondary Aerospace Buttons */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -183,19 +172,20 @@
   gap: 0.625rem;
   padding: 0.875rem 1.75rem;
   border-radius: 9999px;
-  background-color: #0B1324;
+  background-color: #2563EB;
   color: #FFFFFF;
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.875rem;
   letter-spacing: 0.02em;
+  box-shadow: 0 10px 28px -8px rgba(37, 99, 235, 0.55);
   transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
 }
 
 .btn-primary:hover {
-  background-color: #1D4ED8;
-  color: #FFFFFF;
-  box-shadow: 0 10px 28px -8px rgba(29, 78, 216, 0.45);
+  background-color: #4A9EFF;
+  color: #020713;
+  box-shadow: 0 0 34px rgba(74, 158, 255, 0.55);
 }
 
 .btn-outline {
@@ -206,7 +196,7 @@
   padding: 0.875rem 1.75rem;
   border-radius: 9999px;
   background-color: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(15, 23, 42, 0.14);
   color: #0B1324;
   font-family: var(--font-sans);
   font-weight: 500;
@@ -216,13 +206,12 @@
 }
 
 .btn-outline:hover {
-  border-color: #2563EB;
-  background-color: #F0F6FF;
+  border-color: #4A9EFF;
+  background-color: #EFF6FF;
   color: #1D4ED8;
-  box-shadow: 0 8px 24px -10px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 0 24px rgba(74, 158, 255, 0.28);
 }
 
-/* Light-surface button variants specifically for the dark Hero over space */
 .btn-hero-primary {
   display: inline-flex;
   align-items: center;
@@ -280,7 +269,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #1D4ED8;
+  color: #91C7FF;
 }
 
 @media (min-width: 640px) {
@@ -295,15 +284,25 @@
   content: "";
   width: 24px;
   height: 1px;
+  background: linear-gradient(90deg, #4A9EFF, rgba(145, 199, 255, 0.2));
+}
+
+.eyebrow-tag-card {
+  color: #1D4ED8;
+}
+
+.eyebrow-tag-card::before {
   background: linear-gradient(90deg, #2563EB, rgba(37, 99, 235, 0.2));
 }
 
-.eyebrow-tag-dark {
-  color: #91C7FF;
+/* Slow orbital SVG dash drift */
+@keyframes orbit-dash-drift {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -140; }
 }
 
-.eyebrow-tag-dark::before {
-  background: linear-gradient(90deg, #4A9EFF, rgba(145, 199, 255, 0.2));
+.orbit-dash-anim {
+  animation: orbit-dash-drift 28s linear infinite;
 }
 
 /* Hero Orbital Pulse & Scroll Indicator */
@@ -328,7 +327,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-pulse-line,
-  .beacon-ring {
+  .beacon-ring,
+  .orbit-dash-anim {
     animation: none;
   }
   .animated-border-card,
@@ -344,8 +344,8 @@
   left: 1rem;
   z-index: 100;
   padding: 0.625rem 1.25rem;
-  background: #1D4ED8;
-  color: #FFFFFF;
+  background: #4A9EFF;
+  color: #020713;
   font-weight: 600;
   border-radius: 0.375rem;
   transition: top 0.2s ease;
@@ -355,9 +355,10 @@
   top: 1rem;
 }
 
-/* Sub-nav / Filter active states */
+/* Filter active states on space background */
 .filter-pill.is-active {
-  background-color: #0B1324;
-  border-color: #0B1324;
+  background-color: #2563EB;
+  border-color: #4A9EFF;
   color: #FFFFFF;
+  box-shadow: 0 0 18px rgba(74, 158, 255, 0.35);
 }

@@ -39,7 +39,7 @@ function renderSolutions() {
             <p class="mt-2.5 text-base font-medium text-[#1D4ED8]">${item.tagline}</p>
             <p class="mt-3 text-sm leading-relaxed text-[#475569]">${item.overview}</p>
 
-            <div class="mt-6 grid gap-2 border-t border-telemetry pt-5">
+            <div class="mt-6 grid gap-2 border-t border-card-light pt-5">
               ${item.capabilities
                 .map(
                   (cap) => `

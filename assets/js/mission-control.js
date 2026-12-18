@@ -943,7 +943,7 @@ export async function initMissionControlPage() {
           class="w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
             active
               ? 'border-[#1D4ED8] bg-[#EFF6FF] shadow-sm'
-              : 'border-telemetry bg-white hover:border-[#2563EB]/40'
+              : 'border-card-light bg-white hover:border-[#2563EB]/40'
           }">
           <div class="flex items-center justify-between gap-2">
             <span class="font-[Space_Grotesk] text-sm font-semibold text-[#0B1324]">${sat.name}</span>
@@ -974,7 +974,7 @@ export async function initMissionControlPage() {
       const el = look ? look.elevationDeg : -90;
       const inView = el >= 5;
       return `
-      <div class="flex items-center justify-between rounded-lg border border-telemetry bg-[#F8FAFC] px-3.5 py-2.5">
+      <div class="flex items-center justify-between rounded-lg border border-card-light bg-[#F8FAFC] px-3.5 py-2.5">
         <div>
           <div class="text-sm font-semibold text-[#0B1324]">${st.name}</div>
           <div class="font-mono text-[11px] text-[#475569]">${st.band} · El ${el > -89 ? el.toFixed(1) + '°' : '--'}</div>

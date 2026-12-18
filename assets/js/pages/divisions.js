@@ -7,35 +7,35 @@ function renderDivisions() {
   if (!host) return;
 
   host.innerHTML = DIVISIONS.map((div, dIdx) => {
-    const bgClass = dIdx % 2 === 0 ? 'bg-white/80' : 'bg-[#F4F7FC]/80 backdrop-blur-[2px]';
+    const bgClass = dIdx % 2 === 0 ? 'bg-[#020713]/45' : 'bg-[#061326]/55';
     return `
-      <section id="${div.id}" class="relative border-t border-telemetry ${bgClass} py-24 scroll-mt-20">
+      <section id="${div.id}" class="relative border-t border-telemetry ${bgClass} py-24 backdrop-blur-[2px] scroll-mt-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <!-- Division Banner Header -->
           <div data-reveal class="grid items-center gap-10 lg:grid-cols-12">
             <div class="lg:col-span-6">
               <span class="eyebrow-tag">${div.code}</span>
-              <h2 class="mt-4 text-3xl font-bold tracking-tight text-[#0B1324] sm:text-5xl">${div.title}</h2>
-              <p class="mt-5 text-base leading-relaxed text-[#475569] sm:text-lg">${div.description}</p>
+              <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">${div.title}</h2>
+              <p class="mt-5 text-base leading-relaxed text-[#CBD5E1] sm:text-lg">${div.description}</p>
               <div class="mt-7 flex flex-wrap gap-3">
-                <a href="contact.html?inquiry=${encodeURIComponent(div.title)}" class="btn-primary">
+                <a href="contact.html?inquiry=${encodeURIComponent(div.title)}" class="btn-hero-primary">
                   <span>Inquire About ${div.title}</span>
                   <i data-lucide="arrow-right" class="h-4 w-4"></i>
                 </a>
-                <a href="solutions.html" class="btn-outline">
+                <a href="solutions.html" class="btn-hero-outline">
                   <span>Related Solutions</span>
                 </a>
               </div>
             </div>
             <div class="lg:col-span-6">
-              <div class="overflow-hidden rounded-2xl border border-telemetry bg-white shadow-md">
+              <div class="overflow-hidden rounded-2xl border border-[#91C7FF]/30 bg-[#08182B] shadow-2xl">
                 <img src="${div.image}" alt="${div.imageAlt}" width="1280" height="720" loading="lazy"
                   class="h-72 w-full object-cover sm:h-80" />
               </div>
             </div>
           </div>
 
-          <!-- Services Breakdown -->
+          <!-- Services Breakdown (Crisp White Cards over Space) -->
           <div data-stagger-group class="mt-16 grid gap-8 lg:grid-cols-2">
             ${div.services
               .map(
@@ -47,7 +47,7 @@ function renderDivisions() {
                 <div class="relative ${sIdx === div.services.length - 1 ? 'h-64 lg:col-span-5 lg:h-full' : 'h-56'} overflow-hidden">
                   <img src="${srv.image}" alt="${srv.name}" width="1200" height="675" loading="lazy"
                     class="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
-                  <div class="absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-lg border border-white/40 bg-white/90 text-[#1D4ED8] backdrop-blur-md shadow-sm">
+                  <div class="absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-lg border border-white/40 bg-white/92 text-[#1D4ED8] backdrop-blur-md shadow-sm">
                     <i data-lucide="${srv.icon}" class="h-5 w-5"></i>
                   </div>
                 </div>
@@ -58,7 +58,7 @@ function renderDivisions() {
                     <p class="mt-3 text-sm leading-relaxed text-[#0B1324]/90">${srv.summary}</p>
                     <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">${srv.overview}</p>
 
-                    <div class="mt-5 border-t border-telemetry pt-4">
+                    <div class="mt-5 border-t border-card-light pt-4">
                       <div class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#64748B]">TECHNICAL OVERVIEW</div>
                       <ul class="mt-2.5 space-y-1.5">
                         ${srv.specs

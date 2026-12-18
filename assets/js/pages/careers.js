@@ -36,7 +36,7 @@ function renderRoles() {
           </button>
         </div>
         <p class="mt-4 text-sm leading-relaxed text-[#475569]">${role.summary}</p>
-        <ul class="mt-5 grid gap-2 border-t border-telemetry pt-4 sm:grid-cols-3">
+        <ul class="mt-5 grid gap-2 border-t border-card-light pt-4 sm:grid-cols-3">
           ${role.requirements
             .map(
               (req) => `
